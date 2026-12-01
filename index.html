@@ -52,6 +52,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--gold);color:var(--ink)}
 
 /* grain overlay */
+@media (hover:none),(pointer:coarse){body::after{display:none}}
 body::after{content:"";position:fixed;inset:-50%;z-index:900;pointer-events:none;opacity:.025;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain 8s steps(10) infinite}
@@ -177,13 +178,25 @@ section{position:relative}
 .dest-video video.on{opacity:1}
 .dest-video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 88%,var(--ink) 100%)}
 .video-on .nav{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-.dv-cap{background:var(--glass);padding:9px 16px;border-radius:30px;box-shadow:0 6px 20px rgba(11,37,64,.12);position:absolute;right:var(--gutter);top:96px;bottom:auto;z-index:3;display:flex;opacity:0;transition:opacity .8s;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2)}
+.dv-cap{background:var(--glass);padding:9px 16px;border-radius:30px;box-shadow:0 6px 20px rgba(11,37,64,.12);position:absolute;left:var(--gutter);right:auto;bottom:30px;top:auto;z-index:3;display:flex;opacity:0;transition:opacity .8s;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2)}
 .dv-cap i{width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:rec 1.6s infinite}
 @keyframes rec{to{box-shadow:0 0 0 10px rgba(229,72,77,0)}}
 .dv-dots{display:flex;gap:6px;margin-left:8px}
 .dv-dots b{width:22px;height:2px;background:rgba(11,37,64,.2)}
 .dv-dots b.on{background:var(--gold)}
-.hero.has-video .dv-cap{opacity:1}
+.hero.has-video .dv-cap,.hero.focus .dv-cap{opacity:1}
+.hero-text,.hero-pick{transition:opacity .6s var(--ease),transform .8s var(--ease),visibility 0s,background .8s,box-shadow .8s,padding .8s,border-radius .8s}
+.hero.focus .hero-text,.hero.focus .hero-pick{opacity:0;transform:translateX(-40px);visibility:hidden;pointer-events:none;transition:opacity .6s var(--ease),transform .8s var(--ease),visibility 0s .8s}
+.hero.focus .hero-pick{transform:translateX(-40px) translateY(20px)}
+.hero.focus .globe-wrap{cursor:pointer}
+.hero.focus .globe-hint{opacity:0}
+@media (min-width:901px){.hero.focus:not(.has-video) .globe-wrap{transform:translateX(-52%) scale(1.05)}}
+.dv-cap{cursor:pointer;pointer-events:none}
+.hero.focus .dv-cap{pointer-events:auto}
+.dv-cap em{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-top:2px}
+.dv-cap .dv-txt{display:flex;flex-direction:column}
+.dv-cap b{font-weight:600;color:var(--cream)}
+.hero:not(.has-video) .dv-cap > i,.hero:not(.has-video) .dv-dots{display:none}
 .hero-text,.hero-pick{transition:background .8s,box-shadow .8s,padding .8s,border-radius .8s}
 .hero.has-video .hero-text{background:var(--glass);border-radius:14px;padding:22px 26px 24px;box-shadow:0 18px 50px rgba(11,37,64,.18);justify-self:start}
 .hero.has-video .hero-pick{background:var(--glass);border-radius:14px;padding:4px 16px 16px;box-shadow:0 18px 50px rgba(11,37,64,.18);margin-top:14px}
@@ -193,7 +206,7 @@ section{position:relative}
 .hero.has-video .globe-wrap{transform:translate(34%,30%) scale(.46);opacity:.97}
 .hero.has-video .globe-hint{opacity:0}
 .hero.has-video .dest-card{background:var(--card)}
-@media (max-width:900px){.dest-video::after{background:linear-gradient(180deg,transparent 92%,var(--ink) 100%)}.dv-cap{display:none}}
+@media (max-width:900px){.dest-video::after{background:linear-gradient(180deg,transparent 92%,var(--ink) 100%)}.dv-cap{right:16px;left:16px;top:104px;bottom:auto;justify-content:center;text-align:center}}
 .globe-wrap{grid-area:globe;align-self:center;z-index:2;position:relative;aspect-ratio:1;width:100%;max-width:min(720px,78svh);margin:0 auto;touch-action:pan-y;cursor:grab}
 .globe-wrap.dragging{cursor:grabbing}
 .globe-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -532,7 +545,7 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
       <div class="dest-list reveal d3" id="destList"></div>
       <div class="dest-card reveal d4" id="destCard"></div>
     </div>
-    <div class="dv-cap" id="dvCap"><i></i><span id="dvName"></span><div class="dv-dots" id="dvDots"></div></div>
+    <div class="dv-cap" id="dvCap" role="button" tabindex="0"><i></i><span class="dv-txt"><span id="dvName"></span><em id="dvHint"></em></span><div class="dv-dots" id="dvDots"></div></div>
   </section>
 
   <!-- MARQUEE -->
@@ -1184,7 +1197,7 @@ if (window.LANG === 'en') window.applyStatic();
     cv.width = W * dpr; cv.height = W * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     R = W * 0.4; cx = cy = W / 2;
     if (gl) {
-      gl.renderer.setPixelRatio(dpr); gl.renderer.setSize(W, W, false);
+      gl.renderer.setPixelRatio(Math.min(dpr, 1.5)); gl.renderer.setSize(W, W, false);
       const h = W / 2 / R; Object.assign(gl.cam, {left: -h, right: h, top: h, bottom: -h}); gl.cam.updateProjectionMatrix();
     }
   };
@@ -1319,19 +1332,38 @@ if (window.LANG === 'en') window.applyStatic();
     dests.forEach(d => { if (!d.p) return; const dd = (d.p[0] - x) ** 2 + (d.p[1] - y) ** 2; if (dd < bd) { bd = dd; best = d; } });
     return best;
   };
-  wrap.addEventListener('pointerdown', e => { dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; anim = null; wrap.setPointerCapture(e.pointerId); });
+  // Touch: only a sideways swipe turns the globe; an up/down swipe is left to the page so scrolling never sticks.
+  let touch = false, sx0 = 0, sy0 = 0, axis = null;
+  const endDrag = () => { dragging = false; axis = null; wrap.classList.remove('dragging'); };
+  wrap.addEventListener('pointerdown', e => {
+    dragging = true; moved = 0; axis = null; lx = sx0 = e.clientX; ly = sy0 = e.clientY;
+    touch = e.pointerType !== 'mouse';
+    if (!touch) wrap.setPointerCapture(e.pointerId);
+  });
   wrap.addEventListener('pointermove', e => {
-    if (!dragging) { hovered = pick(e); wrap.style.cursor = hovered ? 'pointer' : ''; return; }
+    if (!dragging) { if (!touch) { hovered = pick(e); wrap.style.cursor = hovered || sec.classList.contains('focus') ? 'pointer' : ''; } return; }
+    if (touch && !axis) {
+      const ax = Math.abs(e.clientX - sx0), ay = Math.abs(e.clientY - sy0);
+      if (ax < 6 && ay < 6) return;
+      axis = ax > ay ? 'x' : 'y';
+      if (axis === 'y') { endDrag(); moved = 99; return; }
+    }
     const dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy);
-    if (moved > 4) wrap.classList.add('dragging');
-    const kk = W / cv.getBoundingClientRect().width; rot.lon -= dx * kk * 0.35 * (200 / R); rot.lat = Math.max(-60, Math.min(60, rot.lat + dy * kk * 0.35 * (200 / R)));
+    if (moved > 4) { wrap.classList.add('dragging'); anim = null; }
+    const kk = W / cv.getBoundingClientRect().width;
+    rot.lon -= dx * kk * 0.35 * (200 / R);
+    if (!touch) rot.lat = Math.max(-60, Math.min(60, rot.lat + dy * kk * 0.35 * (200 / R)));
     lx = e.clientX; ly = e.clientY; idleUntil = performance.now() + 5000;
   });
   wrap.addEventListener('pointerup', e => {
-    dragging = false; wrap.classList.remove('dragging');
-    if (moved < 6) { const d = pick(e); if (d) select(d); }
+    const wasClick = dragging && moved < 6; endDrag();
+    if (!wasClick) return;
+    if (sec.classList.contains('focus')) { unfocus(); return; }
+    const d = pick(e); if (d) select(d);
   });
-  wrap.addEventListener('pointerleave', () => { hovered = null; });
+  wrap.addEventListener('pointercancel', endDrag);
+  wrap.addEventListener('lostpointercapture', endDrag);
+  wrap.addEventListener('pointerleave', () => { hovered = null; if (!touch && !dragging) return; });
 
   // side panel
   const chipsEl = document.getElementById('chips'), listEl = document.getElementById('destList'), card = document.getElementById('destCard');
@@ -1344,7 +1376,7 @@ if (window.LANG === 'en') window.applyStatic();
     filter = b.dataset.r; chipsEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
     renderList();
     const first = dests.find(d => filter === 'Όλα' ? false : d.region === filter);
-    if (first) select(first);
+    if (first) select(first, false);
   });
   function renderList() {
     listEl.innerHTML = dests.map((d, i) => (filter === 'Όλα' || d.region === filter) ?
@@ -1393,7 +1425,6 @@ if (window.LANG === 'en') window.applyStatic();
     vToken++;
     if (d && d.videos) {
       playlist = d.videos; vIdx = 0;
-      document.getElementById('dvName').textContent = dn(d) + ' · ' + dc(d);
       dvDots.innerHTML = playlist.map(() => '<b></b>').join('');
       vbox.classList.add('on'); sec.classList.add('has-video'); document.body.classList.add('video-on');
       startClip(vToken);
@@ -1408,8 +1439,18 @@ if (window.LANG === 'en') window.applyStatic();
   }));
   vidIO.observe(sec);
 
-  function select(d) {
-    selected = d; flyTo(d); renderList(); renderCard(); setVideos(d);
+  const cap = document.getElementById('dvCap');
+  function setCap() {
+    const d = selected; if (!d) return;
+    document.getElementById('dvName').innerHTML = `${dn(d)} · ${dc(d)}${d.price ? ` · <b>${L('από','from')} ${d.price.toLocaleString(L('el-GR','en-GB'))} €</b>` : ''}`;
+    document.getElementById('dvHint').textContent = L('Πατήστε τη γη για επιστροφή', 'Tap the globe to go back');
+  }
+  function unfocus() { sec.classList.remove('focus'); }
+  cap.addEventListener('click', unfocus);
+  cap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); unfocus(); } });
+  function select(d, focus = true) {
+    selected = d; flyTo(d); renderList(); renderCard(); setVideos(d); setCap();
+    if (focus) sec.classList.add('focus');
     const gr = wrap.getBoundingClientRect();
     if (innerWidth < 900 && (gr.bottom < 80 || gr.top > innerHeight - 80)) wrap.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
     const b = listEl.querySelector('.dest-btn.on');
@@ -1419,7 +1460,7 @@ if (window.LANG === 'en') window.applyStatic();
   renderList(); renderCard();
   document.addEventListener('langchange', () => {
     renderChips(); renderList(); renderCard();
-    if (selected && selected.videos) document.getElementById('dvName').textContent = dn(selected) + ' · ' + dc(selected);
+    setCap();
   });
 }
 </script>
