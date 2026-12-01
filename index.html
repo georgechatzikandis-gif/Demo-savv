@@ -89,7 +89,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:900;pointer-events:none
 .menu-open .mobile-menu{clip-path:circle(150% at calc(100% - 40px) 40px)}
 .mobile-menu a{font-family:var(--serif);font-size:clamp(34px,9vw,56px);font-weight:300;line-height:1.35;display:block;opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .menu-open .mobile-menu a{opacity:1;transform:none}
-.mobile-menu a:nth-child(2){transition-delay:.06s}.mobile-menu a:nth-child(3){transition-delay:.12s}.mobile-menu a:nth-child(4){transition-delay:.18s}.mobile-menu a:nth-child(5){transition-delay:.24s}
+.mobile-menu a:nth-child(2){transition-delay:.06s}.mobile-menu a:nth-child(3){transition-delay:.12s}.mobile-menu a:nth-child(4){transition-delay:.18s}.mobile-menu a:nth-child(5){transition-delay:.24s}.mobile-menu a:nth-child(6){transition-delay:.3s}
 .mobile-menu .mm-info{margin-top:40px;font-size:14px;color:var(--muted);line-height:2}
 @media (max-width:980px){.nav-links,.nav-cta{display:none}.burger{display:block}}
 
@@ -156,6 +156,42 @@ section{position:relative}
 .reveal{opacity:0;transform:translateY(50px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+/* globe */
+.globe-sec{padding:clamp(70px,9vw,130px) 0;background:radial-gradient(ellipse 70% 60% at 30% 50%,#16224a 0%,var(--ink) 70%);overflow:hidden}
+.globe-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.globe-wrap{position:relative;aspect-ratio:1;width:100%;max-width:680px;margin:0 auto;touch-action:pan-y;cursor:grab}
+.globe-wrap.dragging{cursor:grabbing}
+.globe-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.globe-hint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
+.globe-side .h2{margin-top:22px}
+.globe-side > p{color:rgba(236,230,216,.75);font-weight:300;margin-top:16px;max-width:520px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:28px 0 18px;padding-bottom:4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-size:12px;letter-spacing:.06em;padding:8px 15px;border-radius:30px;border:1px solid var(--line);color:var(--text);transition:background .35s,color .35s,border-color .35s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.dest-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:212px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--gold-3) transparent}
+.dest-btn{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:6px;border:1px solid transparent;font-size:14.5px;transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.dest-btn i{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 auto;box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.dest-btn.trip i{background:var(--gold-2);box-shadow:0 0 0 3px rgba(232,207,151,.3),0 0 10px var(--gold)}
+.dest-btn small{margin-left:auto;font-size:11px;color:var(--gold-2);white-space:nowrap}
+.dest-btn:hover{background:rgba(201,164,92,.08);transform:translateX(4px)}
+.dest-btn.on{background:rgba(201,164,92,.16);border-color:var(--gold)}
+.dest-card{margin-top:22px;display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:8px;background:rgba(11,18,36,.55);backdrop-filter:blur(8px);min-height:156px}
+.dest-card .ph{width:140px;height:124px;border-radius:5px;overflow:hidden;background:linear-gradient(135deg,var(--ink-3),#2a3566);display:grid;place-items:center;font-family:var(--serif);font-size:44px;color:var(--gold-2)}
+.dest-card .ph img{width:100%;height:100%;object-fit:cover}
+.dest-card small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.dest-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.1;color:var(--cream);margin:4px 0 6px}
+.dest-card p{font-size:14px;color:var(--muted);line-height:1.5}
+.dest-card .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px}
+.dest-card .row b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--gold-2);white-space:nowrap}
+.dest-card .go{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--gold);padding:10px 16px;border-radius:30px;transition:background .3s}
+.dest-card .go:hover{background:var(--cream)}
+.dest-card.swap{animation:cardIn .7s var(--ease)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:900px){.globe-grid{grid-template-columns:minmax(0,1fr)}.globe-wrap{max-width:520px}}
+@media (max-width:480px){.globe-hint{font-size:9px;letter-spacing:.12em;bottom:-2px}.dest-card{grid-template-columns:96px minmax(0,1fr);gap:14px}.dest-card .ph{width:96px;height:96px;font-size:34px}.dest-list{grid-template-columns:minmax(0,1fr)}}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
@@ -352,6 +388,7 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
 <header class="nav" id="nav">
   <a href="#top" class="brand" aria-label="Savviou Travel"><img src="assets/img/logo.png" alt="Savviou Travel"></a>
   <ul class="nav-links">
+    <li><a href="#explore">Υδρόγειος</a></li>
     <li><a href="#about">Το Γραφείο</a></li>
     <li><a href="#tours">Ταξίδια</a></li>
     <li><a href="#destinations">Προορισμοί</a></li>
@@ -362,6 +399,7 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
   <button class="burger" id="burger" aria-label="Μενού"><span></span><span></span><span></span></button>
 </header>
 <nav class="mobile-menu" id="mobileMenu">
+  <a href="#explore">Υδρόγειος</a>
   <a href="#about">Το Γραφείο</a>
   <a href="#tours">Ταξίδια</a>
   <a href="#destinations">Προορισμοί</a>
@@ -403,6 +441,24 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
       <span>Ευρώπη</span><span>Ασία</span><span>Αραβικές Χώρες</span><span>Ελλάδα</span><span>Αμερική</span><span>Αφρική</span><span>Ωκεανία</span><span>Μέση Ανατολή</span>
     </div>
   </div>
+
+  <!-- GLOBE -->
+  <section class="globe-sec" id="explore">
+    <div class="wrap globe-grid">
+      <div class="globe-wrap reveal" id="globeWrap">
+        <canvas id="globe" aria-label="Υδρόγειος με τους προορισμούς της Savviou Travel"></canvas>
+        <div class="globe-hint">Σύρετε για περιστροφή · πατήστε έναν προορισμό</div>
+      </div>
+      <div class="globe-side">
+        <span class="eyebrow reveal">Εξερευνήστε τον κόσμο</span>
+        <h2 class="h2 split" data-split>Διαλέξτε τον <em>προορισμό</em> σας</h2>
+        <p class="reveal d1">Επιλέξτε έναν προορισμό και η υδρόγειος θα σας ταξιδέψει εκεί, με αφετηρία τη Ρόδο.</p>
+        <div class="chips reveal d2" id="chips"></div>
+        <div class="dest-list reveal d2" id="destList"></div>
+        <div class="dest-card reveal d3" id="destCard"></div>
+      </div>
+    </div>
+  </section>
 
   <!-- ABOUT -->
   <section class="sec" id="about">
@@ -854,6 +910,250 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
     $('#formNote').textContent = 'Ευχαριστούμε! Ανοίγει το email σας για να ολοκληρωθεί η αποστολή.';
   });
 })();
+</script>
+<script src="assets/js/globe-land.js"></script>
+<script>
+/* ---------- INTERACTIVE GLOBE ---------- */
+{
+  const R2D = 180 / Math.PI, D2R = Math.PI / 180;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HOME = {name:'Ρόδος', lat:36.43, lon:28.22};
+  const dests = [
+    {name:'Βιέννη', country:'Αυστρία', region:'Ευρώπη', lat:48.21, lon:16.37, img:'vienna.jpg', price:1295, trip:'6 ημέρες με δώρο Σάλτσμπουργκ'},
+    {name:'Πράγα', country:'Τσεχία', region:'Ευρώπη', lat:50.08, lon:14.44, img:'prague.jpg', price:1245, trip:'6 ημέρες με δώρο Δρέσδη · 23/12'},
+    {name:'Μπρατισλάβα', country:'Σλοβακία', region:'Ευρώπη', lat:48.15, lon:17.11, img:'bratislava.jpg', price:1265, trip:'6 ημέρες · 23/12'},
+    {name:'Βουδαπέστη', country:'Ουγγαρία', region:'Ευρώπη', lat:47.50, lon:19.04},
+    {name:'Σάλτσμπουργκ', country:'Αυστρία', region:'Ευρώπη', lat:47.81, lon:13.04},
+    {name:'Βαρκελώνη', country:'Ισπανία', region:'Ευρώπη', lat:41.39, lon:2.17},
+    {name:'Παρίσι', country:'Γαλλία', region:'Ευρώπη', lat:48.86, lon:2.35},
+    {name:'Ρώμη', country:'Ιταλία', region:'Ευρώπη', lat:41.90, lon:12.50},
+    {name:'Λονδίνο', country:'Ηνωμένο Βασίλειο', region:'Ευρώπη', lat:51.51, lon:-0.13},
+    {name:'Λαπωνία', country:'Φινλανδία', region:'Ευρώπη', lat:66.50, lon:25.73},
+    {name:'Θεσσαλονίκη', country:'Ελλάδα', region:'Ελλάδα', lat:40.64, lon:22.94, img:'nutcracker.jpg', price:890, trip:'Καβάλα · Δράμα · Ονειρούπολη · Ξάνθη'},
+    {name:'Αθήνα', country:'Ελλάδα', region:'Ελλάδα', lat:37.98, lon:23.73},
+    {name:'Ντουμπάι', country:'Ηνωμένα Αραβικά Εμιράτα', region:'Αραβικές Χώρες', lat:25.20, lon:55.27},
+    {name:'Άμπου Ντάμπι', country:'Ηνωμένα Αραβικά Εμιράτα', region:'Αραβικές Χώρες', lat:24.45, lon:54.38},
+    {name:'Πέτρα', country:'Ιορδανία', region:'Μέση Ανατολή', lat:30.33, lon:35.44},
+    {name:'Ιερουσαλήμ', country:'Ισραήλ', region:'Μέση Ανατολή', lat:31.78, lon:35.22},
+    {name:'Κάιρο', country:'Αίγυπτος', region:'Βόρεια Αφρική', lat:30.04, lon:31.24},
+    {name:'Μαρακές', country:'Μαρόκο', region:'Βόρεια Αφρική', lat:31.63, lon:-7.99},
+    {name:'Κέιπ Τάουν', country:'Νότια Αφρική', region:'Νότια Αφρική', lat:-33.92, lon:18.42},
+    {name:'Άγκρα · Ταζ Μαχάλ', country:'Ινδία', region:'Ινδική Χερσόνησος', lat:27.18, lon:78.04},
+    {name:'Τόκιο', country:'Ιαπωνία', region:'Ασία', lat:35.68, lon:139.69},
+    {name:'Πεκίνο', country:'Κίνα', region:'Ασία', lat:39.90, lon:116.40},
+    {name:'Βιετνάμ', country:'Ανόι · Μι Σον', region:'Νοτιοανατολική Ασία', lat:21.03, lon:105.85, img:'vietnam.jpg', price:2950, trip:'Μεγάλη 11ήμερη εκδρομή'},
+    {name:'Μπαλί', country:'Ινδονησία', region:'Νοτιοανατολική Ασία', lat:-8.41, lon:115.19, img:'bali.jpg', price:2600, trip:'Μπαλί & Σιγκαπούρη · 09 Μαρτίου'},
+    {name:'Σιγκαπούρη', country:'Σιγκαπούρη', region:'Νοτιοανατολική Ασία', lat:1.35, lon:103.82},
+    {name:'Μπανγκόκ', country:'Ταϊλάνδη', region:'Νοτιοανατολική Ασία', lat:13.76, lon:100.50},
+    {name:'Νέα Υόρκη', country:'ΗΠΑ', region:'Βόρεια – Κεντρική Αμερική & Καραϊβική', lat:40.71, lon:-74.01},
+    {name:'Κανκούν', country:'Μεξικό', region:'Βόρεια – Κεντρική Αμερική & Καραϊβική', lat:21.16, lon:-86.85},
+    {name:'Σίδνεϊ', country:'Αυστραλία', region:'Αυστραλία – Ωκεανία – Ειρηνικός', lat:-33.87, lon:151.21},
+  ];
+  const shortRegion = {'Βόρεια – Κεντρική Αμερική & Καραϊβική':'Αμερική','Αυστραλία – Ωκεανία – Ειρηνικός':'Ωκεανία','Νοτιοανατολική Ασία':'ΝΑ Ασία','Ινδική Χερσόνησος':'Ινδία'};
+  const vec = (lat, lon) => { const p = lat * D2R, l = lon * D2R; return [Math.cos(p) * Math.sin(l), Math.sin(p), Math.cos(p) * Math.cos(l)]; };
+  dests.forEach(d => d.v = vec(d.lat, d.lon));
+  HOME.v = vec(HOME.lat, HOME.lon);
+
+  // land dots -> unit vectors
+  const L = window.GLOBE_LAND || [];
+  const N = L.length / 2, land = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const v = vec(L[i * 2] / 10, L[i * 2 + 1] / 10); land.set(v, i * 3); }
+
+  const wrap = document.getElementById('globeWrap'), cv = document.getElementById('globe'), ctx = cv.getContext('2d');
+  let W = 0, R = 0, cx = 0, cy = 0, dpr = 1;
+  const resize = () => {
+    dpr = Math.min(2, devicePixelRatio || 1); W = wrap.clientWidth;
+    cv.width = W * dpr; cv.height = W * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = W * 0.4; cx = cy = W / 2;
+  };
+  const globeRO = new ResizeObserver(resize); globeRO.observe(wrap); resize();
+
+  // view rotation
+  const rot = {lon: 25, lat: 22};
+  let anim = null, selected = null, hovered = null, arcT = 0, idleUntil = 0, visible = true;
+  const project = v => {
+    const l = rot.lon * D2R, p = rot.lat * D2R;
+    const x1 = v[0] * Math.cos(l) - v[2] * Math.sin(l), z1 = v[0] * Math.sin(l) + v[2] * Math.cos(l);
+    const y2 = v[1] * Math.cos(p) - z1 * Math.sin(p), z2 = v[1] * Math.sin(p) + z1 * Math.cos(p);
+    return [cx + R * x1, cy - R * y2, z2];
+  };
+  const slerp = (a, b, t) => {
+    const dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), om = Math.acos(dot);
+    if (om < 1e-4) return a.slice();
+    const s = Math.sin(om), k1 = Math.sin((1 - t) * om) / s, k2 = Math.sin(t * om) / s;
+    return [a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2, a[2] * k1 + b[2] * k2];
+  };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  function flyTo(d) {
+    const fromLon = rot.lon, fromLat = rot.lat;
+    let toLon = d.lon, dl = ((toLon - fromLon) % 360 + 540) % 360 - 180;
+    const toLat = Math.max(-45, Math.min(50, d.lat));
+    const dist = Math.hypot(dl, toLat - fromLat);
+    anim = {t0: performance.now(), dur: reduce ? 1 : Math.min(2200, 900 + dist * 9), fromLon, fromLat, dl, dLat: toLat - fromLat};
+    arcT = 0; idleUntil = performance.now() + 9000;
+  }
+
+  function draw(now) {
+    if (anim) {
+      const t = Math.min(1, (now - anim.t0) / anim.dur), e = ease(t);
+      rot.lon = anim.fromLon + anim.dl * e; rot.lat = anim.fromLat + anim.dLat * e;
+      if (t >= 1) anim = null;
+    } else if (!dragging && !reduce && now > idleUntil) {
+      rot.lon -= 0.06; rot.lat += (18 - rot.lat) * 0.004;
+    }
+    if (selected && !anim && arcT < 1) arcT = Math.min(1, arcT + (reduce ? 1 : 0.012));
+
+    ctx.clearRect(0, 0, W, W);
+    // atmosphere glow
+    let g = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.28);
+    g.addColorStop(0, 'rgba(201,164,92,.28)'); g.addColorStop(.35, 'rgba(90,120,220,.10)'); g.addColorStop(1, 'rgba(11,18,36,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.28, 0, 7); ctx.fill();
+    // sphere body
+    g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);
+    g.addColorStop(0, '#22305e'); g.addColorStop(.7, '#121b3a'); g.addColorStop(1, '#0a1022');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(232,207,151,.35)'; ctx.lineWidth = 1; ctx.stroke();
+
+    // land dots
+    const ds = Math.max(1.1, R / 190);
+    for (let i = 0; i < N; i++) {
+      const p = project([land[i * 3], land[i * 3 + 1], land[i * 3 + 2]]);
+      if (p[2] < 0) { if (p[2] > -0.9) { ctx.fillStyle = 'rgba(201,164,92,.05)'; ctx.fillRect(p[0], p[1], ds * .8, ds * .8); } continue; }
+      const a = 0.25 + p[2] * 0.75;
+      ctx.fillStyle = `rgba(${200 + 32 * p[2] | 0},${165 + 42 * p[2] | 0},${95 + 56 * p[2] | 0},${a})`;
+      const s = ds * (0.7 + p[2] * 0.5);
+      ctx.fillRect(p[0] - s / 2, p[1] - s / 2, s, s);
+    }
+
+    // flight arc from Rhodes
+    if (selected) {
+      const steps = 70, end = Math.max(1, Math.round(steps * arcT));
+      const pts = [];
+      for (let i = 0; i <= end; i++) {
+        const t = i / steps, v = slerp(HOME.v, selected.v, t), h = 1 + Math.sin(Math.PI * t) * 0.18 * Math.min(1, Math.acos(Math.min(1, HOME.v[0]*selected.v[0]+HOME.v[1]*selected.v[1]+HOME.v[2]*selected.v[2])) * 1.4);
+        const p = project([v[0] * h, v[1] * h, v[2] * h]);
+        const off = (p[0] - cx) ** 2 + (p[1] - cy) ** 2 > R * R;
+        pts.push([p[0], p[1], p[2] > 0 || off]);
+      }
+      ctx.lineWidth = 2; ctx.lineCap = 'round';
+      for (let i = 1; i < pts.length; i++) {
+        ctx.strokeStyle = pts[i][2] ? 'rgba(232,207,151,.95)' : 'rgba(232,207,151,.15)';
+        ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
+      }
+      if (arcT < 1 && pts.length > 1) {
+        const a = pts[pts.length - 1], b = pts[pts.length - 2];
+        ctx.save(); ctx.translate(a[0], a[1]); ctx.rotate(Math.atan2(a[1] - b[1], a[0] - b[0]));
+        ctx.fillStyle = '#f6f1e7'; ctx.beginPath();
+        ctx.moveTo(9, 0); ctx.lineTo(-5, -7); ctx.lineTo(-2, 0); ctx.lineTo(-5, 7); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+    }
+
+    // pins
+    const pulse = (now % 2000) / 2000;
+    const drawPin = (d, home) => {
+      const p = project(d.v); if (p[2] < 0.05) return null;
+      const on = d === selected, hv = d === hovered, big = home || d.price;
+      const r = (on ? 6 : big ? 4.5 : 3.4) * (0.75 + p[2] * 0.35);
+      if (on || home || hv) {
+        ctx.strokeStyle = home ? `rgba(242,102,27,${1 - pulse})` : `rgba(232,207,151,${1 - pulse})`;
+        ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p[0], p[1], r + pulse * 16, 0, 7); ctx.stroke();
+      }
+      ctx.fillStyle = home ? '#f2661b' : on ? '#f6f1e7' : big ? '#e8cf97' : '#c9a45c';
+      ctx.shadowColor = home ? '#f2661b' : '#e8cf97'; ctx.shadowBlur = on || big ? 12 : 4;
+      ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#0b1224'; ctx.lineWidth = 1.2; ctx.stroke();
+      return p;
+    };
+    const label = (txt, p, strong) => {
+      ctx.font = `${strong ? 500 : 400} ${strong ? 17 : 14}px "Noto Serif Display", serif`;
+      const w = ctx.measureText(txt).width, x = Math.min(W - w - 14, Math.max(8, p[0] + 12)), y = p[1] - 12;
+      ctx.fillStyle = 'rgba(11,18,36,.78)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - 8, y - 17, w + 16, 25, 12) : ctx.rect(x - 8, y - 17, w + 16, 25); ctx.fill();
+      ctx.strokeStyle = 'rgba(201,164,92,.5)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = strong ? '#f6f1e7' : '#e8cf97'; ctx.fillText(txt, x, y);
+    };
+    dests.forEach(d => { d.p = drawPin(d, false); });
+    const hp = drawPin(HOME, true);
+    if (hp && (!selected || arcT < 1 || hovered === HOME)) label('Ρόδος', hp, false);
+    if (hovered && hovered !== selected && hovered.p) label(hovered.name, hovered.p, false);
+    if (selected && selected.p) label(selected.name, selected.p, true);
+  }
+  let raf;
+  const loop = now => { if (visible) draw(now); raf = requestAnimationFrame(loop); };
+  raf = requestAnimationFrame(loop);
+  const visIO = new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting));
+  visIO.observe(wrap);
+
+  // drag + pick
+  let dragging = false, lx = 0, ly = 0, moved = 0;
+  const pick = (e) => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null, bd = 18 * 18;
+    dests.forEach(d => { if (!d.p) return; const dd = (d.p[0] - x) ** 2 + (d.p[1] - y) ** 2; if (dd < bd) { bd = dd; best = d; } });
+    return best;
+  };
+  wrap.addEventListener('pointerdown', e => { dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; anim = null; wrap.setPointerCapture(e.pointerId); });
+  wrap.addEventListener('pointermove', e => {
+    if (!dragging) { hovered = pick(e); wrap.style.cursor = hovered ? 'pointer' : ''; return; }
+    const dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy);
+    if (moved > 4) wrap.classList.add('dragging');
+    rot.lon -= dx * 0.35 * (200 / R); rot.lat = Math.max(-60, Math.min(60, rot.lat + dy * 0.35 * (200 / R)));
+    lx = e.clientX; ly = e.clientY; idleUntil = performance.now() + 5000;
+  });
+  wrap.addEventListener('pointerup', e => {
+    dragging = false; wrap.classList.remove('dragging');
+    if (moved < 6) { const d = pick(e); if (d) select(d); }
+  });
+  wrap.addEventListener('pointerleave', () => { hovered = null; });
+
+  // side panel
+  const chipsEl = document.getElementById('chips'), listEl = document.getElementById('destList'), card = document.getElementById('destCard');
+  const regionsInUse = ['Όλα', ...new Set(dests.map(d => d.region))];
+  let filter = 'Όλα';
+  chipsEl.innerHTML = regionsInUse.map(r => `<button class="chip${r === filter ? ' on' : ''}" data-r="${r}">${shortRegion[r] || r}</button>`).join('');
+  chipsEl.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    filter = b.dataset.r; chipsEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+    renderList();
+    const first = dests.find(d => filter === 'Όλα' ? false : d.region === filter);
+    if (first) select(first);
+  });
+  function renderList() {
+    listEl.innerHTML = dests.map((d, i) => (filter === 'Όλα' || d.region === filter) ?
+      `<button class="dest-btn${d.price ? ' trip' : ''}${d === selected ? ' on' : ''}" data-i="${i}"><i></i>${d.name}${d.price ? `<small>από ${d.price.toLocaleString('el-GR')} €</small>` : ''}</button>` : '').join('');
+  }
+  listEl.addEventListener('click', e => { const b = e.target.closest('.dest-btn'); if (b) select(dests[+b.dataset.i]); });
+  listEl.addEventListener('mouseover', e => { const b = e.target.closest('.dest-btn'); hovered = b ? dests[+b.dataset.i] : null; });
+  listEl.addEventListener('mouseleave', () => hovered = null);
+
+  function renderCard() {
+    const d = selected;
+    if (!d) {
+      card.innerHTML = `<div class="ph">✈</div><div><small>Αφετηρία · Ρόδος</small><h3>${dests.length} προορισμοί σας περιμένουν</h3><p>Πατήστε ένα σημείο στην υδρόγειο ή διαλέξτε από τη λίστα. Οι λαμπεροί προορισμοί έχουν προγραμματισμένη αναχώρηση.</p></div>`;
+      return;
+    }
+    const km = Math.round(Math.acos(Math.min(1, HOME.v[0]*d.v[0]+HOME.v[1]*d.v[1]+HOME.v[2]*d.v[2])) * 6371);
+    card.innerHTML = `<div class="ph">${d.img ? `<img src="assets/img/${d.img}" alt="${d.name}">` : d.name[0]}</div>
+      <div><small>${shortRegion[d.region] || d.region} · ${d.country}</small><h3>${d.name}</h3>
+      <p>${d.trip ? d.trip : 'Ζητήστε μας εξατομικευμένο πρόγραμμα για αυτόν τον προορισμό.'}${km > 30 ? ` · ${km.toLocaleString('el-GR')} km από τη Ρόδο` : ''}</p>
+      <div class="row">${d.price ? `<b>από ${d.price.toLocaleString('el-GR')} €</b>` : ''}<a href="#contact" class="go" id="destGo">${d.price ? 'Κράτηση' : 'Ζητήστε προσφορά'}</a></div></div>`;
+    document.getElementById('destGo').addEventListener('click', () => {
+      const sel = document.getElementById('fDest'), msg = document.getElementById('fMsg');
+      if (sel) sel.value = d.region;
+      if (msg && !msg.value) msg.value = `Ενδιαφέρομαι για ταξίδι: ${d.name}${d.trip ? ' (' + d.trip + ')' : ''}.`;
+    });
+    card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+  }
+  function select(d) {
+    selected = d; flyTo(d); renderList(); renderCard();
+    const gr = wrap.getBoundingClientRect();
+    if (innerWidth < 900 && (gr.bottom < 80 || gr.top > innerHeight - 80)) wrap.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+    const b = listEl.querySelector('.dest-btn.on');
+    if (b && (b.offsetTop < listEl.scrollTop || b.offsetTop + b.offsetHeight > listEl.scrollTop + listEl.clientHeight))
+      listEl.scrollTo({top: b.offsetTop - listEl.clientHeight / 2, behavior: 'smooth'});
+  }
+  renderList(); renderCard();
+}
 </script>
 </body>
 </html>
