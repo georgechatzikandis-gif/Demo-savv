@@ -86,6 +86,15 @@ body::after{content:"";position:fixed;inset:-50%;z-index:900;pointer-events:none
 .nav.scrolled .brand img{height:38px}
 .nav-links{display:flex;gap:clamp(18px,2.2vw,34px);list-style:none}
 .nav-right{display:flex;align-items:center;gap:14px}
+.lang-btn{position:relative;display:flex;align-items:center;height:34px;padding:3px;border-radius:40px;border:1px solid var(--line);background:var(--ink-2);font:600 11px var(--sans);letter-spacing:.12em;color:var(--muted);flex:0 0 auto}
+.lang-btn span{position:relative;z-index:1;width:36px;text-align:center;transition:color .5s}
+.lang-btn i{position:absolute;top:3px;left:3px;width:36px;height:26px;border-radius:30px;background:linear-gradient(135deg,#3ab4ff,#1a9df0);box-shadow:0 4px 12px rgba(26,157,240,.4);transition:transform .6s var(--ease)}
+.lang-btn span:first-child{color:#fff}
+html[lang="en"] .lang-btn i{transform:translateX(36px)}
+html[lang="en"] .lang-btn span:first-child{color:var(--muted)}
+html[lang="en"] .lang-btn span:nth-child(2){color:#fff}
+body.lang-swap main,body.lang-swap .nav-links,body.lang-swap footer{animation:langSwap .6s var(--ease)}
+@keyframes langSwap{0%{opacity:1}35%{opacity:0;filter:blur(4px)}100%{opacity:1;filter:none}}
 .daynight{position:relative;width:66px;height:34px;border-radius:40px;flex:0 0 auto;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#8fd3ff,#d8f0ff);transition:background .8s var(--ease),border-color .6s;box-shadow:inset 0 2px 6px rgba(11,37,64,.15)}
 .daynight .stars{position:absolute;inset:0;opacity:0;transition:opacity .8s}
 .daynight .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 2.4s ease-in-out infinite}
@@ -167,7 +176,8 @@ section{position:relative}
 .dest-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .dest-video video.on{opacity:1}
 .dest-video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 88%,var(--ink) 100%)}
-.dv-cap{background:var(--glass);padding:9px 16px;border-radius:30px;box-shadow:0 6px 20px rgba(11,37,64,.12);position:absolute;right:var(--gutter);bottom:26px;z-index:3;display:flex;opacity:0;transition:opacity .8s;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2)}
+.video-on .nav{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.dv-cap{background:var(--glass);padding:9px 16px;border-radius:30px;box-shadow:0 6px 20px rgba(11,37,64,.12);position:absolute;right:var(--gutter);top:96px;bottom:auto;z-index:3;display:flex;opacity:0;transition:opacity .8s;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2)}
 .dv-cap i{width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:rec 1.6s infinite}
 @keyframes rec{to{box-shadow:0 0 0 10px rgba(229,72,77,0)}}
 .dv-dots{display:flex;gap:6px;margin-left:8px}
@@ -383,7 +393,7 @@ section{position:relative}
 .wk-row .bar i{position:absolute;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,var(--gold),var(--gold-2));transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease)}
 .week.in .wk-row .bar i{transform:scaleX(1)}
 .wk-row.today{background:var(--ink-3);box-shadow:inset 3px 0 0 var(--gold)}
-.wk-row.today .d::after{content:"Σήμερα";margin-left:10px;font:600 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--gold);padding:3px 8px;border-radius:20px;vertical-align:middle}
+.wk-row.today .d::after{content:attr(data-today);margin-left:10px;font:600 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--gold);padding:3px 8px;border-radius:20px;vertical-align:middle}
 .wk-row .now{position:absolute;top:-7px;bottom:-7px;width:2px;background:#f2661b;border-radius:2px;opacity:0;transition:opacity .6s 1.2s}
 .wk-row .now::after{content:"";position:absolute;top:-4px;left:-3px;width:8px;height:8px;border-radius:50%;background:#f2661b;animation:pulseO 1.6s infinite}
 @keyframes pulseO{to{box-shadow:0 0 0 8px rgba(242,102,27,0)}}
@@ -474,29 +484,30 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
 <header class="nav" id="nav">
   <a href="#top" class="brand" aria-label="Savviou Travel"><img class="logo-img" src="assets/img/logo-dark.png" alt="Savviou Travel"></a>
   <ul class="nav-links">
-    <li><a href="#about">Το Γραφείο</a></li>
-    <li><a href="#tours">Ταξίδια</a></li>
-    <li><a href="#destinations">Προορισμοί</a></li>
-    <li><a href="#why">Γιατί Εμάς</a></li>
-    <li><a href="#reviews">Κριτικές</a></li>
-    <li><a href="#hours">Ωράριο</a></li>
+    <li><a href="#about" data-i18n="nav.about">Το Γραφείο</a></li>
+    <li><a href="#tours" data-i18n="nav.tours">Ταξίδια</a></li>
+    <li><a href="#destinations" data-i18n="nav.dest">Προορισμοί</a></li>
+    <li><a href="#why" data-i18n="nav.why">Γιατί Εμάς</a></li>
+    <li><a href="#reviews" data-i18n="nav.reviews">Κριτικές</a></li>
+    <li><a href="#hours" data-i18n="nav.hours">Ωράριο</a></li>
   </ul>
   <div class="nav-right">
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Language / Γλώσσα"><span>EL</span><span>EN</span><i></i></button>
     <button class="daynight" id="dayNight" type="button" aria-label="Εναλλαγή μέρας / νύχτας" aria-pressed="false">
       <span class="stars"><i></i><i></i><i></i><i></i></span><span class="cloud"></span><span class="knob"></span>
     </button>
-    <a href="#contact" class="nav-cta magnetic">Επικοινωνία</a>
+    <a href="#contact" class="nav-cta magnetic" data-i18n="nav.contact">Επικοινωνία</a>
     <button class="burger" id="burger" aria-label="Μενού"><span></span><span></span><span></span></button>
   </div>
 </header>
 <nav class="mobile-menu" id="mobileMenu">
-  <a href="#about">Το Γραφείο</a>
-  <a href="#tours">Ταξίδια</a>
-  <a href="#destinations">Προορισμοί</a>
-  <a href="#why">Γιατί Εμάς</a>
-  <a href="#hours">Ωράριο</a>
-  <a href="#contact">Επικοινωνία</a>
-  <div class="mm-info">Αποστόλου Παύλου 8, Ρόδος<br>22410-23728 · savviou@otenet.gr</div>
+  <a href="#about" data-i18n="nav.about">Το Γραφείο</a>
+  <a href="#tours" data-i18n="nav.tours">Ταξίδια</a>
+  <a href="#destinations" data-i18n="nav.dest">Προορισμοί</a>
+  <a href="#why" data-i18n="nav.why">Γιατί Εμάς</a>
+  <a href="#hours" data-i18n="nav.hours">Ωράριο</a>
+  <a href="#contact" data-i18n="nav.contact">Επικοινωνία</a>
+  <div class="mm-info" data-i18n="mm.info">Αποστόλου Παύλου 8, Ρόδος<br>22410-23728 · savviou@otenet.gr</div>
 </nav>
 
 <main id="top">
@@ -507,14 +518,14 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
       <video muted playsinline preload="none"></video>
     </div>
     <div class="hero-text">
-      <span class="eyebrow reveal">Ρόδος · 30 χρόνια εμπειρίας</span>
-      <h1 class="split" data-split>Ο κόσμος, <em>με την</em> υπογραφή μας.</h1>
-      <p class="lead reveal d2">Διαλέξτε προορισμό και η υδρόγειος θα σας ταξιδέψει εκεί, με αφετηρία τη Ρόδο. 300 προορισμοί και πάνω από 1.250 εκδρομές.</p>
+      <span class="eyebrow reveal" data-i18n="hero.eyebrow">Ρόδος · 30 χρόνια εμπειρίας</span>
+      <h1 class="split" data-split data-i18n="hero.h1">Ο κόσμος, <em>με την</em> υπογραφή μας.</h1>
+      <p class="lead reveal d2" data-i18n="hero.lead">Διαλέξτε προορισμό και η υδρόγειος θα σας ταξιδέψει εκεί, με αφετηρία τη Ρόδο. 300 προορισμοί και πάνω από 1.250 εκδρομές.</p>
     </div>
     <div class="globe-wrap reveal d1" id="globeWrap">
       <canvas id="earthGL" aria-hidden="true"></canvas>
       <canvas id="globe" aria-label="Υδρόγειος με τους προορισμούς της Savviou Travel"></canvas>
-      <div class="globe-hint">Σύρετε για περιστροφή · πατήστε έναν προορισμό</div>
+      <div class="globe-hint" data-i18n="globe.hint">Σύρετε για περιστροφή · πατήστε έναν προορισμό</div>
     </div>
     <div class="hero-pick">
       <div class="chips reveal d3" id="chips"></div>
@@ -539,19 +550,19 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
         <div class="m2 clip-reveal"><img data-parallax="0.06" src="assets/img/nutcracker.jpg" alt="Χριστουγεννιάτικο χωριό"></div>
         <div class="badge reveal d2">
           <svg viewBox="0 0 150 150"><defs><path id="circ" d="M75,75 m-60,0 a60,60 0 1,1 120,0 a60,60 0 1,1 -120,0"/></defs>
-            <text><textPath href="#circ">Savviou Travel · 30 χρόνια · Ρόδος · </textPath></text></svg>
+            <text><textPath href="#circ" data-i18n="about.badge">Savviou Travel · 30 χρόνια · Ρόδος · </textPath></text></svg>
           <b>30</b>
         </div>
       </div>
       <div class="about-text">
-        <span class="eyebrow reveal">Το γραφείο μας</span>
-        <h2 class="h2 split" data-split style="margin-top:22px">30 χρόνια στον χώρο του <em>Τουρισμού</em></h2>
-        <p class="reveal d1">Η πολυετής πείρα μας στον χώρο του τουρισμού μπορεί να σας διασφαλίσει κάθε δυνατή πληροφορία και ενημέρωση για όποιο σημείο του κόσμου εσείς επιλέξετε. Η ποικιλία των προορισμών και των συνεχών αναχωρήσεών μας σας δίνει τη δυνατότητα επιλογής για το ταξίδι που σας ενδιαφέρει και για το διάστημα που το προγραμματίζετε.</p>
-        <p class="quote reveal d2">Όποια κι αν είναι η επιλογή σας, εμείς εγγυόμαστε μια εμπειρία ζωής!</p>
+        <span class="eyebrow reveal" data-i18n="about.eyebrow">Το γραφείο μας</span>
+        <h2 class="h2 split" data-split data-i18n="about.h2" style="margin-top:22px">30 χρόνια στον χώρο του <em>Τουρισμού</em></h2>
+        <p class="reveal d1" data-i18n="about.p">Η πολυετής πείρα μας στον χώρο του τουρισμού μπορεί να σας διασφαλίσει κάθε δυνατή πληροφορία και ενημέρωση για όποιο σημείο του κόσμου εσείς επιλέξετε. Η ποικιλία των προορισμών και των συνεχών αναχωρήσεών μας σας δίνει τη δυνατότητα επιλογής για το ταξίδι που σας ενδιαφέρει και για το διάστημα που το προγραμματίζετε.</p>
+        <p class="quote reveal d2" data-i18n="about.quote">Όποια κι αν είναι η επιλογή σας, εμείς εγγυόμαστε μια εμπειρία ζωής!</p>
         <div class="stats">
-          <div class="stat reveal d1"><b><span data-count="30">0</span><sup>+</sup></b><span>Χρόνια</span></div>
-          <div class="stat reveal d2"><b><span data-count="1250">0</span><sup>+</sup></b><span>Εκδρομές</span></div>
-          <div class="stat reveal d3"><b><span data-count="300">0</span></b><span>Προορισμοί</span></div>
+          <div class="stat reveal d1"><b><span data-count="30">0</span><sup>+</sup></b><span data-i18n="stat.years">Χρόνια</span></div>
+          <div class="stat reveal d2"><b><span data-count="1250">0</span><sup>+</sup></b><span data-i18n="stat.trips">Εκδρομές</span></div>
+          <div class="stat reveal d3"><b><span data-count="300">0</span></b><span data-i18n="stat.dest">Προορισμοί</span></div>
         </div>
       </div>
     </div>
@@ -561,8 +572,8 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   <section class="sec tours" id="tours">
     <div class="wrap tours-head">
       <div>
-        <span class="eyebrow reveal">Επιλεγμένες αναχωρήσεις</span>
-        <h2 class="h2 split" data-split style="margin-top:22px">Τελευταία <em>Ταξίδια</em></h2>
+        <span class="eyebrow reveal" data-i18n="tours.eyebrow">Επιλεγμένες αναχωρήσεις</span>
+        <h2 class="h2 split" data-split data-i18n="tours.h2" style="margin-top:22px">Τελευταία <em>Ταξίδια</em></h2>
       </div>
       <div class="tours-ctrl reveal d2">
         <button class="round magnetic" id="prev" aria-label="Προηγούμενο"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
@@ -578,19 +589,19 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
       <path class="path-bg" fill="none" stroke-width="1.5" stroke-dasharray="4 8" d="M60,190 C280,40 420,40 560,150 S880,250 1040,110 S1380,20 1540,120"/>
       <path class="path" id="journeyPath" fill="none" stroke-width="2" d="M60,190 C280,40 420,40 560,150 S880,250 1040,110 S1380,20 1540,120"/>
       <g id="plane"><path d="M0,-9 L4,-2 L16,2 L16,5 L4,3 L3,11 L6,14 L6,16 L0,14.5 L-6,16 L-6,14 L-3,11 L-4,3 L-16,5 L-16,2 L-4,-2 Z" fill="#1a9df0" transform="rotate(90) scale(1.2)"/></g>
-      <circle class="dot" cx="60" cy="190" r="5"/><text class="city" x="40" y="232">Ρόδος</text>
-      <circle class="dot" cx="560" cy="150" r="5"/><text class="city" x="520" y="120">Βιέννη</text>
-      <circle class="dot" cx="1040" cy="110" r="5"/><text class="city" x="1000" y="160">Ντουμπάι</text>
-      <circle class="dot" cx="1540" cy="120" r="5"/><text class="city" x="1490" y="170">Μπαλί</text>
-      <text class="city-sm" x="800" y="30" text-anchor="middle">ΑΠΕΥΘΕΙΑΣ ΑΝΑΧΩΡΗΣΕΙΣ ΑΠΟ ΡΟΔΟ</text>
+      <circle class="dot" cx="60" cy="190" r="5"/><text class="city" x="40" y="232" data-i18n="city.rhodes">Ρόδος</text>
+      <circle class="dot" cx="560" cy="150" r="5"/><text class="city" x="520" y="120" data-i18n="city.vienna">Βιέννη</text>
+      <circle class="dot" cx="1040" cy="110" r="5"/><text class="city" x="1000" y="160" data-i18n="city.dubai">Ντουμπάι</text>
+      <circle class="dot" cx="1540" cy="120" r="5"/><text class="city" x="1490" y="170" data-i18n="city.bali">Μπαλί</text>
+      <text class="city-sm" x="800" y="30" text-anchor="middle" data-i18n="journey">ΑΠΕΥΘΕΙΑΣ ΑΝΑΧΩΡΗΣΕΙΣ ΑΠΟ ΡΟΔΟ</text>
     </svg>
   </div>
 
   <!-- DESTINATIONS -->
   <section class="sec" id="destinations" style="padding-top:clamp(40px,6vw,80px)">
     <div class="wrap">
-      <span class="eyebrow reveal">Ανακαλύψτε</span>
-      <h2 class="h2 split" data-split style="margin-top:22px">Προορισμοί σε <em>κάθε γωνιά</em> του κόσμου</h2>
+      <span class="eyebrow reveal" data-i18n="dest.eyebrow">Ανακαλύψτε</span>
+      <h2 class="h2 split" data-split data-i18n="dest.h2" style="margin-top:22px">Προορισμοί σε <em>κάθε γωνιά</em> του κόσμου</h2>
       <div class="regions-list" id="regions"></div>
     </div>
     <div class="region-preview" id="regionPreview"><img alt="" id="regionImg"></div>
@@ -601,10 +612,10 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
     <div class="wrap">
       <div class="why-head">
         <div>
-          <span class="eyebrow reveal">Η δέσμευσή μας</span>
-          <h2 class="h2 split" data-split style="margin-top:22px">Λόγοι για να επιλέξετε <em>Savviou Travel</em></h2>
+          <span class="eyebrow reveal" data-i18n="why.eyebrow">Η δέσμευσή μας</span>
+          <h2 class="h2 split" data-split data-i18n="why.h2" style="margin-top:22px">Λόγοι για να επιλέξετε <em>Savviou Travel</em></h2>
         </div>
-        <p class="reveal d2">Σεβόμαστε τον ταξιδιώτη, τα χρήματα και τα όνειρά του. Κάθε ταξίδι χτίζεται με συνέπεια, γνώση και φροντίδα, από την πρώτη επικοινωνία μέχρι την επιστροφή σας.</p>
+        <p class="reveal d2" data-i18n="why.p">Σεβόμαστε τον ταξιδιώτη, τα χρήματα και τα όνειρά του. Κάθε ταξίδι χτίζεται με συνέπεια, γνώση και φροντίδα, από την πρώτη επικοινωνία μέχρι την επιστροφή σας.</p>
       </div>
       <div class="why-grid" id="whyGrid"></div>
     </div>
@@ -614,11 +625,11 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   <section class="cta-band">
     <div class="bg"><img data-parallax="0.15" src="assets/img/vietnam.jpg" alt=""></div>
     <div class="wrap">
-      <span class="eyebrow reveal">Ταξίδια με δόσεις</span>
-      <h2 class="h2 split" data-split>Ζήστε το όνειρο, <em>πληρώστε άνετα</em></h2>
-      <p class="reveal d1">Εξοφλήστε τη συμμετοχή σας με την πιστωτική σας κάρτα σε άτοκες δόσεις, ανάλογα με την αξία της εκδρομής και για συγκεκριμένα προγράμματα.</p>
+      <span class="eyebrow reveal" data-i18n="cta.eyebrow">Ταξίδια με δόσεις</span>
+      <h2 class="h2 split" data-split data-i18n="cta.h2">Ζήστε το όνειρο, <em>πληρώστε άνετα</em></h2>
+      <p class="reveal d1" data-i18n="cta.p">Εξοφλήστε τη συμμετοχή σας με την πιστωτική σας κάρτα σε άτοκες δόσεις, ανάλογα με την αξία της εκδρομής και για συγκεκριμένα προγράμματα.</p>
       <div class="pills reveal d2"><div class="pill">3</div><div class="pill">6</div><div class="pill">9</div><div class="pill">12</div></div>
-      <a href="#contact" class="btn btn-gold magnetic reveal d3">Ζητήστε πληροφορίες
+      <a href="#contact" class="btn btn-gold magnetic reveal d3" data-i18n="cta.btn">Ζητήστε πληροφορίες
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </div>
   </section>
@@ -628,9 +639,9 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
     <div class="wrap rev-top">
       <div>
         <span class="eyebrow reveal">Google Reviews</span>
-        <h2 class="h2 split" data-split style="margin-top:22px">Τι λένε οι <em>ταξιδιώτες</em> μας</h2>
+        <h2 class="h2 split" data-split data-i18n="rev.h2" style="margin-top:22px">Τι λένε οι <em>ταξιδιώτες</em> μας</h2>
       </div>
-      <a class="score reveal d2" href="https://www.google.com/search?q=Savviou+Travel+%CE%A1%CF%8C%CE%B4%CE%BF%CF%82" target="_blank" rel="noopener"><b data-count="151">0</b><div><div class="stars">★★★★★</div><small>κριτικές στο Google</small></div></a>
+      <a class="score reveal d2" href="https://www.google.com/search?q=Savviou+Travel+%CE%A1%CF%8C%CE%B4%CE%BF%CF%82" target="_blank" rel="noopener"><b data-count="151">0</b><div><div class="stars">★★★★★</div><small data-i18n="rev.count">κριτικές στο Google</small></div></a>
     </div>
     <div class="rev-row" id="revRow1"></div>
     <div class="rev-row rev" id="revRow2"></div>
@@ -639,8 +650,8 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   <!-- HOURS -->
   <section class="sec hours" id="hours">
     <div class="wrap">
-      <span class="eyebrow reveal">Ωράριο λειτουργίας</span>
-      <h2 class="h2 split" data-split style="margin-top:22px">Σας περιμένουμε στο <em>γραφείο</em> μας</h2>
+      <span class="eyebrow reveal" data-i18n="hours.eyebrow">Ωράριο λειτουργίας</span>
+      <h2 class="h2 split" data-split data-i18n="hours.h2" style="margin-top:22px">Σας περιμένουμε στο <em>γραφείο</em> μας</h2>
       <div class="hours-grid">
         <div class="dial-wrap reveal d1" id="dial">
           <svg viewBox="0 0 440 440" aria-hidden="true">
@@ -657,7 +668,7 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
         </div>
         <div>
           <div class="week" id="week"></div>
-          <p class="hours-note reveal d2">Ώρα Ελλάδας · Αποστόλου Παύλου 8, Ρόδος · <a href="tel:+302241023728" style="color:var(--gold-2)">22410-23728</a></p>
+          <p class="hours-note reveal d2" data-i18n="hours.note">Ώρα Ελλάδας · Αποστόλου Παύλου 8, Ρόδος · <a href="tel:+302241023728" style="color:var(--gold-2)">22410-23728</a></p>
         </div>
       </div>
     </div>
@@ -667,11 +678,11 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   <section class="sec" id="contact">
     <div class="wrap contact-grid">
       <div>
-        <span class="eyebrow reveal">Στοιχεία επικοινωνίας</span>
-        <h2 class="h2 split" data-split style="margin-top:22px">Ας σχεδιάσουμε το <em>επόμενο ταξίδι</em> σας</h2>
+        <span class="eyebrow reveal" data-i18n="contact.eyebrow">Στοιχεία επικοινωνίας</span>
+        <h2 class="h2 split" data-split data-i18n="contact.h2" style="margin-top:22px">Ας σχεδιάσουμε το <em>επόμενο ταξίδι</em> σας</h2>
         <div class="info-list">
-          <div class="info reveal d1"><small>Διεύθυνση</small><span>Αποστόλου Παύλου 8, Ρόδος 85100</span></div>
-          <div class="info reveal d2"><small>Τηλέφωνο</small><a href="tel:+302241023728">22410-23728</a></div>
+          <div class="info reveal d1"><small data-i18n="contact.addrL">Διεύθυνση</small><span data-i18n="contact.addr">Αποστόλου Παύλου 8, Ρόδος 85100</span></div>
+          <div class="info reveal d2"><small data-i18n="contact.phoneL">Τηλέφωνο</small><a href="tel:+302241023728">22410-23728</a></div>
           <div class="info reveal d3"><small>Email</small><a href="mailto:savviou@otenet.gr">savviou@otenet.gr</a></div>
         </div>
         <div class="socials reveal d4">
@@ -684,18 +695,18 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
         </div>
       </div>
       <form class="enquiry reveal d2" id="enquiry">
-        <h3>Αίτημα ταξιδιού</h3>
+        <h3 data-i18n="form.h3">Αίτημα ταξιδιού</h3>
         <div class="row2">
-          <div class="field"><input id="fName" name="name" placeholder=" " required><label for="fName">Ονοματεπώνυμο</label></div>
-          <div class="field"><input id="fPhone" name="phone" type="tel" placeholder=" "><label for="fPhone">Τηλέφωνο</label></div>
+          <div class="field"><input id="fName" name="name" placeholder=" " required><label for="fName" data-i18n="form.name">Ονοματεπώνυμο</label></div>
+          <div class="field"><input id="fPhone" name="phone" type="tel" placeholder=" "><label for="fPhone" data-i18n="form.phone">Τηλέφωνο</label></div>
         </div>
         <div class="field"><input id="fEmail" name="email" type="email" placeholder=" " required><label for="fEmail">Email</label></div>
         <div class="row2">
-          <div class="field"><select id="fDest" name="dest"></select><label for="fDest">Προορισμός</label></div>
-          <div class="field"><input id="fPeople" name="people" type="number" min="1" placeholder=" "><label for="fPeople">Άτομα</label></div>
+          <div class="field"><select id="fDest" name="dest"></select><label for="fDest" data-i18n="form.dest">Προορισμός</label></div>
+          <div class="field"><input id="fPeople" name="people" type="number" min="1" placeholder=" "><label for="fPeople" data-i18n="form.people">Άτομα</label></div>
         </div>
-        <div class="field"><textarea id="fMsg" name="msg" placeholder=" "></textarea><label for="fMsg">Μήνυμα</label></div>
-        <button class="btn btn-gold magnetic" type="submit">Αποστολή
+        <div class="field"><textarea id="fMsg" name="msg" placeholder=" "></textarea><label for="fMsg" data-i18n="form.msg">Μήνυμα</label></div>
+        <button class="btn btn-gold magnetic" type="submit" data-i18n="form.send">Αποστολή
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
         <div class="form-note" id="formNote"></div>
       </form>
@@ -707,20 +718,71 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   <div class="foot-big" id="footBig">Savviou</div>
   <div class="wrap foot-row">
     <img class="logo-img" src="assets/img/logo-dark.png" alt="Savviou Travel">
-    <span>Αποστόλου Παύλου 8, Ρόδος 85100 · 22410-23728 · savviou@otenet.gr</span>
+    <span data-i18n="foot.addr">Αποστόλου Παύλου 8, Ρόδος 85100 · 22410-23728 · savviou@otenet.gr</span>
     <span>© <span id="year"></span> Savviou Travel</span>
   </div>
 </footer>
 
 <a href="tel:+302241023728" class="call-fab" id="callFab" aria-label="Καλέστε μας στο 22410 23728">
   <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
-  <span><small>Καλέστε μας</small>22410 23728</span>
+  <span><small data-i18n="call">Καλέστε μας</small>22410 23728</span>
 </a>
 <a href="#top" class="to-top" id="toTop" aria-label="Επιστροφή στην κορυφή">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </a>
 
 <script>window.A = p => (window.ASSETS && window.ASSETS[p]) || p;</script>
+<script>
+/* ---------- LANGUAGE (EL / EN) ---------- */
+window.LANG = (() => { try { return localStorage.getItem('savviou-lang') === 'en' ? 'en' : 'el'; } catch (e) { return 'el'; } })();
+document.documentElement.lang = window.LANG;
+window.L = (el, en) => window.LANG === 'en' ? en : el;
+window.I18N_EN = {
+"nav.about":"The Agency","nav.tours":"Trips","nav.dest":"Destinations","nav.why":"Why Us","nav.reviews":"Reviews","nav.hours":"Hours","nav.contact":"Contact",
+"mm.info":"Apostolou Pavlou 8, Rhodes<br>22410-23728 · savviou@otenet.gr",
+"hero.eyebrow":"Rhodes · 30 years of experience",
+"hero.h1":"The world, <em>with our</em> signature.",
+"hero.lead":"Pick a destination and the globe will take you there, starting from Rhodes. 300 destinations and more than 1,250 trips.",
+"globe.hint":"Drag to rotate · tap a destination",
+"about.badge":"Savviou Travel · 30 years · Rhodes · ",
+"about.eyebrow":"Our agency",
+"about.h2":"30 years in <em>Tourism</em>",
+"about.p":"Our many years in tourism mean we can give you every piece of information and advice you need for any corner of the world you choose. Our wide range of destinations and frequent departures let you pick the trip you want, exactly when you want it.",
+"about.quote":"Whatever you choose, we guarantee the experience of a lifetime!",
+"stat.years":"Years","stat.trips":"Trips","stat.dest":"Destinations",
+"tours.eyebrow":"Selected departures","tours.h2":"Latest <em>Trips</em>",
+"city.rhodes":"Rhodes","city.vienna":"Vienna","city.dubai":"Dubai","city.bali":"Bali",
+"journey":"DIRECT DEPARTURES FROM RHODES",
+"dest.eyebrow":"Discover","dest.h2":"Destinations in <em>every corner</em> of the world",
+"why.eyebrow":"Our commitment","why.h2":"Reasons to choose <em>Savviou Travel</em>",
+"why.p":"We respect every traveller, their money and their dreams. Each trip is built with consistency, knowledge and care, from the first call until you are back home.",
+"cta.eyebrow":"Pay in instalments","cta.h2":"Live the dream, <em>pay with ease</em>",
+"cta.p":"Pay for your trip by credit card in interest-free instalments, depending on the value of the tour and for selected programmes.",
+"cta.btn":"Ask for details <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg>",
+"rev.h2":"What our <em>travellers</em> say","rev.count":"reviews on Google",
+"hours.eyebrow":"Opening hours","hours.h2":"Come and see us at our <em>office</em>",
+"hours.note":"Greek time · Apostolou Pavlou 8, Rhodes · <a href=\"tel:+302241023728\" style=\"color:var(--gold-2)\">22410-23728</a>",
+"contact.eyebrow":"Contact details","contact.h2":"Let’s plan your <em>next trip</em>",
+"contact.addrL":"Address","contact.addr":"Apostolou Pavlou 8, Rhodes 85100","contact.phoneL":"Phone",
+"form.h3":"Trip request","form.name":"Full name","form.phone":"Phone","form.dest":"Destination","form.people":"Travellers","form.msg":"Message",
+"form.send":"Send <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg>",
+"foot.addr":"Apostolou Pavlou 8, Rhodes 85100 · 22410-23728 · savviou@otenet.gr",
+"call":"Call us"
+};
+window.I18N_EL = new Map();
+document.querySelectorAll('[data-i18n]').forEach(e => window.I18N_EL.set(e, e.innerHTML));
+window.applyStatic = () => {
+  window.I18N_EL.forEach((el, e) => {
+    const html = window.LANG === 'en' ? (window.I18N_EN[e.dataset.i18n] ?? el) : el;
+    e.innerHTML = html;
+    if (e.hasAttribute('data-split') && window.splitWords) {
+      window.splitWords(e);
+      if (e.classList.contains('in')) { e.classList.remove('in'); void e.offsetWidth; e.classList.add('in'); }
+    }
+  });
+};
+if (window.LANG === 'en') window.applyStatic();
+</script>
 <script>
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
@@ -730,18 +792,24 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
 
   /* ---------- DATA ---------- */
   const tours = [
-    {img:'vienna.jpg', tag:'Απευθείας από Ρόδο', title:'Βιέννη με δώρο Σάλτσμπουργκ', meta:'6 ημέρες · Χριστούγεννα', price:1295},
-    {img:'prague.jpg', tag:'Απευθείας από Ρόδο', title:'Πράγα με δώρο Δρέσδη', meta:'6 ημέρες · Αναχώρηση 23/12', price:1245},
-    {img:'bratislava.jpg', tag:'Απευθείας από Ρόδο', title:'Μπρατισλάβα – Βουδαπέστη – Βιέννη', meta:'6 ημέρες · Αναχώρηση 23/12', price:1265},
-    {img:'bali.jpg', tag:'Εξωτικοί προορισμοί', title:'Μπαλί & Σιγκαπούρη', meta:'Αναχώρηση 09 Μαρτίου', price:2600},
-    {img:'vietnam.jpg', tag:'Μεγάλη εκδρομή', title:'11ήμερη Εκδρομή Βιετνάμ', meta:'11 ημέρες · Μι Σον', price:2950},
-    {img:'nutcracker.jpg', tag:'Ελλάδα', title:'Θεσσαλονίκη – Καβάλα – Δράμα – Ονειρούπολη', meta:'Ξάνθη · Άγιος Αθανάσιος', price:890},
+    {img:'vienna.jpg', tag:'Απευθείας από Ρόδο', title:'Βιέννη με δώρο Σάλτσμπουργκ', meta:'6 ημέρες · Χριστούγεννα', price:1295,
+      en:{tag:'Direct from Rhodes', title:'Vienna with a bonus visit to Salzburg', meta:'6 days · Christmas'}},
+    {img:'prague.jpg', tag:'Απευθείας από Ρόδο', title:'Πράγα με δώρο Δρέσδη', meta:'6 ημέρες · Αναχώρηση 23/12', price:1245,
+      en:{tag:'Direct from Rhodes', title:'Prague with a bonus visit to Dresden', meta:'6 days · Departs 23/12'}},
+    {img:'bratislava.jpg', tag:'Απευθείας από Ρόδο', title:'Μπρατισλάβα – Βουδαπέστη – Βιέννη', meta:'6 ημέρες · Αναχώρηση 23/12', price:1265,
+      en:{tag:'Direct from Rhodes', title:'Bratislava – Budapest – Vienna', meta:'6 days · Departs 23/12'}},
+    {img:'bali.jpg', tag:'Εξωτικοί προορισμοί', title:'Μπαλί & Σιγκαπούρη', meta:'Αναχώρηση 09 Μαρτίου', price:2600,
+      en:{tag:'Exotic destinations', title:'Bali & Singapore', meta:'Departs 9 March'}},
+    {img:'vietnam.jpg', tag:'Μεγάλη εκδρομή', title:'11ήμερη Εκδρομή Βιετνάμ', meta:'11 ημέρες · Μι Σον', price:2950,
+      en:{tag:'Grand tour', title:'11-day Vietnam Tour', meta:'11 days · My Son'}},
+    {img:'nutcracker.jpg', tag:'Ελλάδα', title:'Θεσσαλονίκη – Καβάλα – Δράμα – Ονειρούπολη', meta:'Ξάνθη · Άγιος Αθανάσιος', price:890,
+      en:{tag:'Greece', title:'Thessaloniki – Kavala – Drama – Oneiroupoli', meta:'Xanthi · Agios Athanasios'}},
   ];
   const regions = [
-    ['Ευρώπη','vienna.jpg'],['Ελλάδα','nutcracker.jpg'],['Ασία','vietnam.jpg'],['Νοτιοανατολική Ασία','bali.jpg'],
-    ['Αραβικές Χώρες','prague.jpg'],['Μέση Ανατολή','bratislava.jpg'],['Ινδική Χερσόνησος','bali.jpg'],
-    ['Βόρεια – Κεντρική Αμερική & Καραϊβική','alps.jpg'],['Βόρεια Αφρική','vietnam.jpg'],['Νότια Αφρική','alps.jpg'],
-    ['Αυστραλία – Ωκεανία – Ειρηνικός','bali.jpg']
+    ['Ευρώπη','vienna.jpg','Europe'],['Ελλάδα','nutcracker.jpg','Greece'],['Ασία','vietnam.jpg','Asia'],['Νοτιοανατολική Ασία','bali.jpg','Southeast Asia'],
+    ['Αραβικές Χώρες','prague.jpg','Arab Countries'],['Μέση Ανατολή','bratislava.jpg','Middle East'],['Ινδική Χερσόνησος','bali.jpg','Indian Subcontinent'],
+    ['Βόρεια – Κεντρική Αμερική & Καραϊβική','alps.jpg','North – Central America & Caribbean'],['Βόρεια Αφρική','vietnam.jpg','North Africa'],['Νότια Αφρική','alps.jpg','Southern Africa'],
+    ['Αυστραλία – Ωκεανία – Ειρηνικός','bali.jpg','Australia – Oceania – Pacific']
   ];
   const ic = {
     consistency:'<path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6l-9-4z"/><path d="m8.5 12 2.5 2.5 5-5"/>',
@@ -765,6 +833,19 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
     ['Ασφαλιστική Κάλυψη','insurance','Παρέχουμε σε όλα τα οργανωμένα πακέτα ασφάλεια αστικής ευθύνης και ασφάλεια προσωπικών ατυχημάτων. Η ασφάλειά σας κατά τη διάρκεια του ταξιδιού είναι κύριο μέλημά μας, γι’ αυτό έχουμε συνάψει συμβόλαιο με μία από τις μεγαλύτερες ασφαλιστικές εταιρείες στην Ελλάδα.'],
     ['Ταξίδια με Δόσεις','card','Ζήστε το όνειρο ενός ταξιδιού πληρώνοντας με την πιστωτική σας κάρτα. Σας δίνουμε τη δυνατότητα εξόφλησης της συμμετοχής σας σε 3, 6, 9 ή 12 δόσεις, ανάλογα με το ύψος της αξίας της εκδρομής και για συγκεκριμένα προγράμματα. Ζητήστε μας πληροφορίες.'],
   ];
+  const reasonsEN = [
+    ['Consistency','We respect every traveller, their money and their dreams, and with absolute consistency we deliver an unforgettable trip. The success of our trips is neither magic nor mystery: it is built on constant effort and, above all, on consistency towards our clients. Our agency keeps every commitment it makes, building lasting relationships of trust.'],
+    ['Experience','With our long experience in tourism, we can give you every piece of information and advice you need for any corner of the world you choose. We guide you with knowledge and care to the greatest treasures of your destination, and make sure you bring home not just your luggage but your most unforgettable memories.'],
+    ['Guarantee','With 30 years of continuous presence, we have earned the trust of thousands of happy travellers while always keeping our good name. The satisfied clients who trust us, and who have made us one of the leading travel organisations, are the greatest guarantee for you.'],
+    ['Service','With modern technology and deep expertise, we always offer proper service and clear information in a friendly, welcoming setting. A 24-hour emergency line. We are with you from the first day of your trip to the last by phone, Viber, Skype, WhatsApp and Messenger.'],
+    ['Quality','We offer many tour and holiday programmes with a strict selection of services for the best possible stay. Our work reflects our passion: every service is carefully chosen and evaluated, always with your complete satisfaction in mind.'],
+    ['Value','We offer the best value for money thanks to our long experience and international partnerships. Our successful negotiations with providers secure the best possible price together with the most carefully designed and richest programmes.'],
+    ['New Ideas','Savviou Travel is always looking for new destinations and for the very best. We are pioneers because we never stop improving, creating new experiences that stay ahead of the latest travel trends.'],
+    ['Insurance Cover','All our organised packages include civil liability insurance and personal accident insurance. Your safety while travelling is our top priority, which is why we work with one of the largest insurance companies in Greece.'],
+    ['Pay in Instalments','Live the dream of a trip and pay by credit card. You can pay for your trip in 3, 6, 9 or 12 instalments, depending on the value of the tour and for selected programmes. Ask us for details.'],
+  ];
+  const agoEN = {'πριν από 1 μήνα':'a month ago','πριν από 2 μήνες':'2 months ago','πριν από 4 μήνες':'4 months ago','πριν από 1 χρόνο':'a year ago','πριν από 11 μήνες':'11 months ago'};
+  const marqueeWords = [['Ευρώπη','Europe'],['Ασία','Asia'],['Αραβικές Χώρες','Arab Countries'],['Ελλάδα','Greece'],['Αμερική','America'],['Αφρική','Africa'],['Ωκεανία','Oceania'],['Μέση Ανατολή','Middle East']];
   const reviews = [
     ['Evdokia Mathaiou','πριν από 1 μήνα',5,'Μια πραγματικά εξαιρετική ταξιδιωτική εμπειρία! Όλα ήταν άψογα οργανωμένα, από τον σχεδιασμό του προγράμματος…'],
     ['Ismini Koufou','πριν από 2 μήνες',5,'Ήταν η πρώτη φορά που ταξιδέψαμε με γκρουπ μέσω του πρακτορείου και πραγματικά μείναμε πολύ ευχαριστημένοι! Όλα ήταν άψογα οργανωμένα.'],
@@ -782,22 +863,24 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   ];
 
   /* ---------- RENDER ---------- */
+  const tx = (t, k) => LANG === 'en' && t.en ? t.en[k] : t[k];
+  function renderContent() {
   $('#rail').innerHTML = tours.map(t => `
     <article class="card tilt">
-      <div class="card-img"><img src="${A('assets/img/' + t.img)}" alt="${t.title}"></div>
-      <span class="card-tag">${t.tag}</span>
+      <div class="card-img"><img src="${A('assets/img/' + t.img)}" alt="${tx(t,'title')}"></div>
+      <span class="card-tag">${tx(t,'tag')}</span>
       <div class="card-body">
-        <h3>${t.title}</h3><div class="meta">${t.meta}</div>
+        <h3>${tx(t,'title')}</h3><div class="meta">${tx(t,'meta')}</div>
         <div class="card-foot">
-          <div class="price"><small>Από</small><b>${t.price.toLocaleString('el-GR')} €</b></div>
-          <a href="#contact" class="card-go" aria-label="Κράτηση ${t.title}">${arrow}</a>
+          <div class="price"><small>${L('Από','From')}</small><b>${t.price.toLocaleString(L('el-GR','en-GB'))} €</b></div>
+          <a href="#contact" class="card-go" aria-label="${L('Κράτηση','Book')} ${tx(t,'title')}">${arrow}</a>
         </div>
       </div>
     </article>`).join('');
 
   $('#regions').innerHTML = regions.map((r, i) => `
     <a href="#contact" class="region reveal" data-img="${A('assets/img/' + r[1])}">
-      <span class="n">${String(i + 1).padStart(2, '0')}</span><h4>${r[0]}</h4>
+      <span class="n">${String(i + 1).padStart(2, '0')}</span><h4>${L(r[0], r[2])}</h4>
       <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
     </a>`).join('');
 
@@ -805,29 +888,38 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
     <div class="why-item reveal d${i % 3}">
       <span class="num">${String(i + 1).padStart(2, '0')}</span>
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${ic[r[1]]}</svg>
-      <h3>${r[0]}</h3><p class="more">${r[2]}</p>
-      <button class="toggle" type="button">Περισσότερα +</button>
+      <h3>${L(r[0], reasonsEN[i][0])}</h3><p class="more">${L(r[2], reasonsEN[i][1])}</p>
+      <button class="toggle" type="button">${L('Περισσότερα +', 'More +')}</button>
     </div>`).join('');
-  $$('.why-item .toggle').forEach(b => b.addEventListener('click', () => {
-    const it = b.closest('.why-item'); it.classList.toggle('open');
-    b.textContent = it.classList.contains('open') ? 'Λιγότερα −' : 'Περισσότερα +';
-  }));
 
   const revHTML = list => list.map(([n, d, s, t]) => `
     <div class="review"><div class="q">“</div><p>${t}</p>
-      <div class="who"><div class="av">${n.trim()[0]}</div><div><b>${n}</b><small>${d}</small></div>
+      <div class="who"><div class="av">${n.trim()[0]}</div><div><b>${n}</b><small>${L(d, agoEN[d] || d)}</small></div>
       <div class="stars">${'★'.repeat(s)}${'☆'.repeat(5 - s)}</div></div></div>`).join('');
   const half = Math.ceil(reviews.length / 2);
   $('#revRow1').innerHTML = revHTML(reviews.slice(0, half)).repeat(2);
   $('#revRow2').innerHTML = revHTML(reviews.slice(half)).repeat(2);
 
-  $('#marquee').innerHTML += $('#marquee').innerHTML;
-  $('#fDest').innerHTML = ['Όλα', ...regions.map(r => r[0])].map(o => `<option>${o}</option>`).join('');
+  $('#marquee').innerHTML = marqueeWords.map(w => `<span>${L(w[0], w[1])}</span>`).join('').repeat(2);
+  const fd = $('#fDest'), keep = fd.value;
+  fd.innerHTML = [['Όλα','Any'], ...regions.map(r => [r[0], r[2]])].map(o => `<option value="${o[0]}">${L(o[0], o[1])}</option>`).join('');
+  if (keep) fd.value = keep;
+  }
+  renderContent();
+  $('#whyGrid').addEventListener('click', e => {
+    const b = e.target.closest('.toggle'); if (!b) return;
+    const it = b.closest('.why-item'); it.classList.toggle('open');
+    b.textContent = it.classList.contains('open') ? L('Λιγότερα −', 'Less −') : L('Περισσότερα +', 'More +');
+  });
+  document.addEventListener('langchange', () => {
+    renderContent();
+    $$('#regions .reveal, #whyGrid .reveal').forEach(e => e.classList.add('in'));
+  });
   $('#year').textContent = new Date().getFullYear();
   $('#footBig').innerHTML = [...'Savviou'].map(c => `<span>${c}</span>`).join('');
 
   /* split headings into words */
-  $$('[data-split]').forEach(el => {
+  window.splitWords = el => {
     const walk = node => {
       [...node.childNodes].forEach(ch => {
         if (ch.nodeType === 3) {
@@ -844,7 +936,8 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
     };
     walk(el);
     $$('.w > span', el).forEach((s, i) => s.style.transitionDelay = (i * 0.07) + 's');
-  });
+  };
+  $$('[data-split]').forEach(window.splitWords);
 
   /* ---------- PRELOADER ---------- */
   const imgs = $$('img');
@@ -985,10 +1078,8 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
 
     const pv = $('#regionPreview'), pvi = $('#regionImg');
     let px = 0, py = 0, tx = 0, ty = 0;
-    $$('.region').forEach(r => {
-      r.addEventListener('mouseenter', () => { pvi.src = r.dataset.img; pv.classList.add('show'); });
-      r.addEventListener('mouseleave', () => pv.classList.remove('show'));
-    });
+    $('#regions').addEventListener('mouseover', e => { const r = e.target.closest('.region'); if (r) { pvi.src = r.dataset.img; pv.classList.add('show'); } });
+    $('#regions').addEventListener('mouseleave', () => pv.classList.remove('show'));
     addEventListener('mousemove', e => { tx = e.clientX + 170; ty = e.clientY; });
     (function pl() { px += (tx - px) * .12; py += (ty - py) * .12; pv.style.left = px + 'px'; pv.style.top = py + 'px'; requestAnimationFrame(pl); })();
 
@@ -998,9 +1089,9 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   $('#enquiry').addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const body = `Ονοματεπώνυμο: ${f.get('name')}\nΤηλέφωνο: ${f.get('phone')}\nEmail: ${f.get('email')}\nΠροορισμός: ${f.get('dest')}\nΆτομα: ${f.get('people')}\n\n${f.get('msg')}`;
-    location.href = `mailto:savviou@otenet.gr?subject=${encodeURIComponent('Αίτημα ταξιδιού – ' + f.get('dest'))}&body=${encodeURIComponent(body)}`;
-    $('#formNote').textContent = 'Ευχαριστούμε! Ανοίγει το email σας για να ολοκληρωθεί η αποστολή.';
+    const body = `${L('Ονοματεπώνυμο','Name')}: ${f.get('name')}\n${L('Τηλέφωνο','Phone')}: ${f.get('phone')}\nEmail: ${f.get('email')}\n${L('Προορισμός','Destination')}: ${f.get('dest')}\n${L('Άτομα','Travellers')}: ${f.get('people')}\n\n${f.get('msg')}`;
+    location.href = `mailto:savviou@otenet.gr?subject=${encodeURIComponent(L('Αίτημα ταξιδιού – ', 'Trip request – ') + f.get('dest'))}&body=${encodeURIComponent(body)}`;
+    $('#formNote').textContent = L('Ευχαριστούμε! Ανοίγει το email σας για να ολοκληρωθεί η αποστολή.', 'Thank you! Your email app is opening to complete the request.');
   });
 })();
 </script>
@@ -1044,6 +1135,21 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
     {name:'Κανκούν', country:'Μεξικό', region:'Βόρεια – Κεντρική Αμερική & Καραϊβική', lat:21.16, lon:-86.85},
     {name:'Σίδνεϊ', country:'Αυστραλία', region:'Αυστραλία – Ωκεανία – Ειρηνικός', lat:-33.87, lon:151.21},
   ];
+  const DEST_EN = {'Βιέννη':['Vienna','Austria','6 days with a bonus visit to Salzburg'],'Πράγα':['Prague','Czechia','6 days with a bonus visit to Dresden · 23/12'],
+    'Μπρατισλάβα':['Bratislava','Slovakia','6 days · 23/12'],'Βουδαπέστη':['Budapest','Hungary'],'Σάλτσμπουργκ':['Salzburg','Austria'],'Βαρκελώνη':['Barcelona','Spain'],
+    'Παρίσι':['Paris','France'],'Ρώμη':['Rome','Italy'],'Λονδίνο':['London','United Kingdom'],'Λαπωνία':['Lapland','Finland'],
+    'Θεσσαλονίκη':['Thessaloniki','Greece','Kavala · Drama · Oneiroupoli · Xanthi'],'Αθήνα':['Athens','Greece'],
+    'Ντουμπάι':['Dubai','United Arab Emirates','Desert, Arabic coffee and fireworks at the Burj Al Arab'],'Άμπου Ντάμπι':['Abu Dhabi','United Arab Emirates'],
+    'Πέτρα':['Petra','Jordan'],'Ιερουσαλήμ':['Jerusalem','Israel'],'Κάιρο':['Cairo','Egypt'],'Μαρακές':['Marrakesh','Morocco'],'Κέιπ Τάουν':['Cape Town','South Africa'],
+    'Άγκρα · Ταζ Μαχάλ':['Agra · Taj Mahal','India'],'Τόκιο':['Tokyo','Japan'],'Πεκίνο':['Beijing','China'],'Βιετνάμ':['Vietnam','Hanoi · My Son','Grand 11-day tour'],
+    'Μπαλί':['Bali','Indonesia','Bali & Singapore · 9 March'],'Σιγκαπούρη':['Singapore','Singapore'],'Μπανγκόκ':['Bangkok','Thailand'],
+    'Νέα Υόρκη':['New York','USA'],'Κανκούν':['Cancún','Mexico'],'Σίδνεϊ':['Sydney','Australia']};
+  const REGION_EN = {'Όλα':'All','Ευρώπη':'Europe','Ελλάδα':'Greece','Αραβικές Χώρες':'Arab Countries','Μέση Ανατολή':'Middle East','Βόρεια Αφρική':'North Africa',
+    'Νότια Αφρική':'Southern Africa','Ινδική Χερσόνησος':'India','Ασία':'Asia','Νοτιοανατολική Ασία':'SE Asia','Βόρεια – Κεντρική Αμερική & Καραϊβική':'Americas','Αυστραλία – Ωκεανία – Ειρηνικός':'Oceania'};
+  const dn = d => d === HOME ? L('Ρόδος', 'Rhodes') : L(d.name, (DEST_EN[d.name] || [d.name])[0]);
+  const dc = d => L(d.country, (DEST_EN[d.name] || [])[1] || d.country);
+  const dt = d => d.trip ? L(d.trip, (DEST_EN[d.name] || [])[2] || d.trip) : '';
+  const rn = r => LANG === 'en' ? (REGION_EN[r] || r) : (shortRegion[r] || r);
   const shortRegion = {'Βόρεια – Κεντρική Αμερική & Καραϊβική':'Αμερική','Αυστραλία – Ωκεανία – Ειρηνικός':'Ωκεανία','Νοτιοανατολική Ασία':'ΝΑ Ασία','Ινδική Χερσόνησος':'Ινδία'};
   const vec = (lat, lon) => { const p = lat * D2R, l = lon * D2R; return [Math.cos(p) * Math.sin(l), Math.sin(p), Math.cos(p) * Math.cos(l)]; };
   dests.forEach(d => d.v = vec(d.lat, d.lon));
@@ -1195,9 +1301,9 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
     };
     dests.forEach(d => { d.p = drawPin(d, false); });
     const hp = drawPin(HOME, true);
-    if (hp && (!selected || arcT < 1 || hovered === HOME)) label('Ρόδος', hp, false);
-    if (hovered && hovered !== selected && hovered.p) label(hovered.name, hovered.p, false);
-    if (selected && selected.p) label(selected.name, selected.p, true);
+    if (hp && (!selected || arcT < 1 || hovered === HOME)) label(dn(HOME), hp, false);
+    if (hovered && hovered !== selected && hovered.p) label(dn(hovered), hovered.p, false);
+    if (selected && selected.p) label(dn(selected), selected.p, true);
   }
   let raf;
   const loop = now => { if (visible) draw(now); raf = requestAnimationFrame(loop); };
@@ -1231,7 +1337,8 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   const chipsEl = document.getElementById('chips'), listEl = document.getElementById('destList'), card = document.getElementById('destCard');
   const regionsInUse = ['Όλα', ...new Set(dests.map(d => d.region))];
   let filter = 'Όλα';
-  chipsEl.innerHTML = regionsInUse.map(r => `<button class="chip${r === filter ? ' on' : ''}" data-r="${r}">${shortRegion[r] || r}</button>`).join('');
+  const renderChips = () => chipsEl.innerHTML = regionsInUse.map(r => `<button class="chip${r === filter ? ' on' : ''}" data-r="${r}">${rn(r)}</button>`).join('');
+  renderChips();
   chipsEl.addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     filter = b.dataset.r; chipsEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
@@ -1241,7 +1348,7 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   });
   function renderList() {
     listEl.innerHTML = dests.map((d, i) => (filter === 'Όλα' || d.region === filter) ?
-      `<button class="dest-btn${d.price ? ' trip' : ''}${d === selected ? ' on' : ''}" data-i="${i}"><i></i>${d.name}${d.price ? `<small>από ${d.price.toLocaleString('el-GR')} €</small>` : d.videos ? '<small>▶ βίντεο</small>' : ''}</button>` : '').join('');
+      `<button class="dest-btn${d.price ? ' trip' : ''}${d === selected ? ' on' : ''}" data-i="${i}"><i></i>${dn(d)}${d.price ? `<small>${L('από','from')} ${d.price.toLocaleString(L('el-GR','en-GB'))} €</small>` : d.videos ? `<small>▶ ${L('βίντεο','video')}</small>` : ''}</button>` : '').join('');
   }
   listEl.addEventListener('click', e => { const b = e.target.closest('.dest-btn'); if (b) select(dests[+b.dataset.i]); });
   listEl.addEventListener('mouseover', e => { const b = e.target.closest('.dest-btn'); hovered = b ? dests[+b.dataset.i] : null; });
@@ -1250,18 +1357,18 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   function renderCard() {
     const d = selected;
     if (!d) {
-      card.innerHTML = `<div class="ph">✈</div><div><small>Αφετηρία · Ρόδος</small><h3>${dests.length} προορισμοί σας περιμένουν</h3><p>Πατήστε ένα σημείο στην υδρόγειο ή διαλέξτε από τη λίστα. Οι λαμπεροί προορισμοί έχουν προγραμματισμένη αναχώρηση.</p></div>`;
+      card.innerHTML = `<div class="ph">✈</div><div><small>${L('Αφετηρία · Ρόδος','Starting point · Rhodes')}</small><h3>${L(dests.length + ' προορισμοί σας περιμένουν', dests.length + ' destinations await you')}</h3><p>${L('Πατήστε ένα σημείο στην υδρόγειο ή διαλέξτε από τη λίστα. Οι λαμπεροί προορισμοί έχουν προγραμματισμένη αναχώρηση.','Tap a point on the globe or choose from the list. Glowing destinations have scheduled departures.')}</p></div>`;
       return;
     }
     const km = Math.round(Math.acos(Math.min(1, HOME.v[0]*d.v[0]+HOME.v[1]*d.v[1]+HOME.v[2]*d.v[2])) * 6371);
-    card.innerHTML = `<div class="ph">${d.img ? `<img src="${A('assets/img/' + d.img)}" alt="${d.name}">` : d.name[0]}</div>
-      <div><small>${shortRegion[d.region] || d.region} · ${d.country}</small><h3>${d.name}</h3>
-      <p>${d.trip ? d.trip : 'Ζητήστε μας εξατομικευμένο πρόγραμμα για αυτόν τον προορισμό.'}${km > 30 ? ` · ${km.toLocaleString('el-GR')} km από τη Ρόδο` : ''}</p>
-      <div class="row">${d.price ? `<b>από ${d.price.toLocaleString('el-GR')} €</b>` : ''}<a href="#contact" class="go" id="destGo">${d.price ? 'Κράτηση' : 'Ζητήστε προσφορά'}</a></div></div>`;
+    card.innerHTML = `<div class="ph">${d.img ? `<img src="${A('assets/img/' + d.img)}" alt="${dn(d)}">` : dn(d)[0]}</div>
+      <div><small>${rn(d.region)} · ${dc(d)}</small><h3>${dn(d)}</h3>
+      <p>${dt(d) || L('Ζητήστε μας εξατομικευμένο πρόγραμμα για αυτόν τον προορισμό.', 'Ask us for a tailor-made programme for this destination.')}${km > 30 ? ` · ${km.toLocaleString(L('el-GR','en-GB'))} km ${L('από τη Ρόδο','from Rhodes')}` : ''}</p>
+      <div class="row">${d.price ? `<b>${L('από','from')} ${d.price.toLocaleString(L('el-GR','en-GB'))} €</b>` : ''}<a href="#contact" class="go" id="destGo">${d.price ? L('Κράτηση','Book now') : L('Ζητήστε προσφορά','Request a quote')}</a></div></div>`;
     document.getElementById('destGo').addEventListener('click', () => {
       const sel = document.getElementById('fDest'), msg = document.getElementById('fMsg');
       if (sel) sel.value = d.region;
-      if (msg && !msg.value) msg.value = `Ενδιαφέρομαι για ταξίδι: ${d.name}${d.trip ? ' (' + d.trip + ')' : ''}.`;
+      if (msg && !msg.value) msg.value = L(`Ενδιαφέρομαι για ταξίδι: ${d.name}${d.trip ? ' (' + d.trip + ')' : ''}.`, `I am interested in a trip to ${dn(d)}${dt(d) ? ' (' + dt(d) + ')' : ''}.`);
     });
     card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
   }
@@ -1286,12 +1393,12 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
     vToken++;
     if (d && d.videos) {
       playlist = d.videos; vIdx = 0;
-      document.getElementById('dvName').textContent = d.name + ' · ' + d.country;
+      document.getElementById('dvName').textContent = dn(d) + ' · ' + dc(d);
       dvDots.innerHTML = playlist.map(() => '<b></b>').join('');
-      vbox.classList.add('on'); sec.classList.add('has-video');
+      vbox.classList.add('on'); sec.classList.add('has-video'); document.body.classList.add('video-on');
       startClip(vToken);
     } else if (playlist) {
-      playlist = null; vbox.classList.remove('on'); sec.classList.remove('has-video');
+      playlist = null; vbox.classList.remove('on'); sec.classList.remove('has-video'); document.body.classList.remove('video-on');
       const t = vToken; setTimeout(() => { if (t === vToken) vids.forEach(v => { v.pause(); v.classList.remove('on'); }); }, 1300);
     }
   }
@@ -1310,6 +1417,10 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
       listEl.scrollTo({top: b.offsetTop - listEl.clientHeight / 2, behavior: 'smooth'});
   }
   renderList(); renderCard();
+  document.addEventListener('langchange', () => {
+    renderChips(); renderList(); renderCard();
+    if (selected && selected.videos) document.getElementById('dvName').textContent = dn(selected) + ' · ' + dc(selected);
+  });
 }
 </script>
 <script>
@@ -1338,9 +1449,25 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   sync();
 }
 
+/* ---------- LANGUAGE SWITCH ---------- */
+{
+  const btn = document.getElementById('langBtn');
+  btn.addEventListener('click', () => {
+    window.LANG = window.LANG === 'en' ? 'el' : 'en';
+    try { localStorage.setItem('savviou-lang', window.LANG); } catch (e) {}
+    document.body.classList.remove('lang-swap'); void document.body.offsetWidth; document.body.classList.add('lang-swap');
+    setTimeout(() => {
+      document.documentElement.lang = window.LANG;
+      window.applyStatic();
+      document.dispatchEvent(new Event('langchange'));
+    }, 200);
+  });
+}
+
 /* ---------- OPENING HOURS (Europe/Athens) ---------- */
 {
-  const days = ['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή'];
+  const daysEL = ['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή'], daysEN = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const dayName = i => L(daysEL[i], daysEN[i]);
   const H = [[540,1260],[540,1260],[540,1260],[540,1260],[540,1260],[540,810],null];
   const fmt = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   const wdIdx = {Mon:0, Tue:1, Wed:2, Thu:3, Fri:4, Sat:5, Sun:6};
@@ -1351,11 +1478,12 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   const pct = m => Math.max(0, Math.min(100, (m - R0) / SPAN * 100));
 
   const week = document.getElementById('week'), t0 = now();
-  week.innerHTML = `<div class="wk-scale"><span></span><div>${[8,12,16,20].map(h => `<span style="left:${pct(h*60)}%">${String(h).padStart(2,'0')}:00</span>`).join('')}</div><span></span></div>` +
-    days.map((d, i) => { const h = H[i];
-      return `<div class="wk-row${h ? '' : ' off'}${i === t0.day ? ' today' : ''}" data-i="${i}"><span class="d">${d}</span>
+  const renderWeek = () => week.innerHTML = `<div class="wk-scale"><span></span><div>${[8,12,16,20].map(h => `<span style="left:${pct(h*60)}%">${String(h).padStart(2,'0')}:00</span>`).join('')}</div><span></span></div>` +
+    daysEL.map((_, i) => { const h = H[i];
+      return `<div class="wk-row${h ? '' : ' off'}${i === t0.day ? ' today' : ''}" data-i="${i}"><span class="d" data-today="${L('Σήμερα','Today')}">${dayName(i)}</span>
         <div class="bar">${h ? `<i style="left:${pct(h[0])}%;width:${pct(h[1]) - pct(h[0])}%;transition-delay:${0.15 + i * 0.09}s"></i>` : ''}${i === t0.day ? '<span class="now" id="nowMark"></span>' : ''}</div>
-        <span class="t">${h ? fmt(h[0]) + ' – ' + fmt(h[1]) : 'Κλειστά'}</span></div>`; }).join('');
+        <span class="t">${h ? fmt(h[0]) + ' – ' + fmt(h[1]) : L('Κλειστά','Closed')}</span></div>`; }).join('');
+  renderWeek();
 
   // dial: 24h ticks + numbers
   const g = document.getElementById('dialTicks'); let tk = '';
@@ -1382,16 +1510,17 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
     const n = now(), h = H[n.day], open = h && n.min >= h[0] && n.min < h[1];
     clk.textContent = `${String(n.h).padStart(2,'0')}:${String(n.m).padStart(2,'0')}:${String(n.s).padStart(2,'0')}`;
     center.classList.toggle('closed', !open);
-    st.textContent = open ? 'Ανοιχτά τώρα' : 'Κλειστά τώρα';
-    if (open) { const left = h[1] - n.min; nxt.textContent = `Κλείνει στις ${fmt(h[1])} · σε ${left >= 60 ? Math.floor(left / 60) + ' ώρ. ' : ''}${left % 60} λεπ.`; }
+    st.textContent = open ? L('Ανοιχτά τώρα','Open now') : L('Κλειστά τώρα','Closed now');
+    if (open) { const left = h[1] - n.min; nxt.textContent = L(`Κλείνει στις ${fmt(h[1])} · σε ${left >= 60 ? Math.floor(left / 60) + ' ώρ. ' : ''}${left % 60} λεπ.`, `Closes at ${fmt(h[1])} · in ${left >= 60 ? Math.floor(left / 60) + ' h ' : ''}${left % 60} min`); }
     else {
       for (let d = 0; d < 8; d++) { const di = (n.day + d) % 7, hh = H[di];
-        if (hh && (d > 0 || n.min < hh[0])) { nxt.textContent = `Ανοίγει ${d === 0 ? 'σήμερα' : d === 1 ? 'αύριο' : days[di]} στις ${fmt(hh[0])}`; break; } }
+        if (hh && (d > 0 || n.min < hh[0])) { nxt.textContent = L(`Ανοίγει ${d === 0 ? 'σήμερα' : d === 1 ? 'αύριο' : daysEL[di]} στις ${fmt(hh[0])}`, `Opens ${d === 0 ? 'today' : d === 1 ? 'tomorrow' : 'on ' + daysEN[di]} at ${fmt(hh[0])}`); break; } }
     }
     const mk = document.getElementById('nowMark'); if (mk) mk.style.left = pct(n.min) + '%';
     if (shown) { const target = (n.min + n.s / 60) / 1440 * 360; handDeg = target; hand.style.transform = `rotate(${handDeg}deg)`; }
   }
   tick(); setInterval(tick, 1000);
+  document.addEventListener('langchange', () => { renderWeek(); tick(); });
   const hoursIO = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     week.classList.add('in');
