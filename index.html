@@ -159,6 +159,20 @@ section{position:relative}
 
 /* globe */
 .globe-sec{padding:clamp(70px,9vw,130px) 0;background:radial-gradient(ellipse 70% 60% at 30% 50%,#16224a 0%,var(--ink) 70%);overflow:hidden}
+.globe-sec{position:relative;isolation:isolate}
+.dest-video{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s var(--ease);pointer-events:none;background:#05080f}
+.dest-video.on{opacity:1}
+.dest-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 8s linear}
+.dest-video video.on{opacity:1;transform:scale(1)}
+.dest-video::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,36,.35) 0%,rgba(11,18,36,.55) 50%,rgba(11,18,36,.88) 78%),linear-gradient(180deg,var(--ink) 0%,rgba(11,18,36,0) 18%,rgba(11,18,36,0) 82%,var(--ink) 100%)}
+.dv-cap{position:absolute;left:var(--gutter);bottom:28px;z-index:2;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2)}
+.dv-cap i{width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:rec 1.6s infinite}
+@keyframes rec{to{box-shadow:0 0 0 10px rgba(229,72,77,0)}}
+.dv-dots{display:flex;gap:6px;margin-left:8px}
+.dv-dots b{width:22px;height:2px;background:rgba(255,255,255,.25)}
+.dv-dots b.on{background:var(--gold)}
+.globe-sec.has-video .dest-card{background:rgba(11,18,36,.72)}
+@media (max-width:900px){.dest-video::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(11,18,36,.25) 12%,rgba(11,18,36,.45) 40%,rgba(11,18,36,.9) 60%,var(--ink) 100%)}.dv-cap{top:16px;bottom:auto}}
 .globe-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
 .globe-wrap{position:relative;aspect-ratio:1;width:100%;max-width:680px;margin:0 auto;touch-action:pan-y;cursor:grab}
 .globe-wrap.dragging{cursor:grabbing}
@@ -444,6 +458,11 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
 
   <!-- GLOBE -->
   <section class="globe-sec" id="explore">
+    <div class="dest-video" id="destVideo" aria-hidden="true">
+      <video muted playsinline preload="none"></video>
+      <video muted playsinline preload="none"></video>
+      <div class="dv-cap"><i></i><span id="dvName"></span><div class="dv-dots" id="dvDots"></div></div>
+    </div>
     <div class="wrap globe-grid">
       <div class="globe-wrap reveal" id="globeWrap">
         <canvas id="globe" aria-label="Υδρόγειος με τους προορισμούς της Savviou Travel"></canvas>
@@ -931,7 +950,9 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
     {name:'Λαπωνία', country:'Φινλανδία', region:'Ευρώπη', lat:66.50, lon:25.73},
     {name:'Θεσσαλονίκη', country:'Ελλάδα', region:'Ελλάδα', lat:40.64, lon:22.94, img:'nutcracker.jpg', price:890, trip:'Καβάλα · Δράμα · Ονειρούπολη · Ξάνθη'},
     {name:'Αθήνα', country:'Ελλάδα', region:'Ελλάδα', lat:37.98, lon:23.73},
-    {name:'Ντουμπάι', country:'Ηνωμένα Αραβικά Εμιράτα', region:'Αραβικές Χώρες', lat:25.20, lon:55.27},
+    {name:'Ντουμπάι', country:'Ηνωμένα Αραβικά Εμιράτα', region:'Αραβικές Χώρες', lat:25.20, lon:55.27, img:'dubai.jpg',
+      trip:'Έρημος, Burj Al Arab και η Μαρίνα τη νύχτα',
+      videos:['assets/video/dubai-1.mp4','assets/video/dubai-2.mp4','assets/video/dubai-3.mp4']},
     {name:'Άμπου Ντάμπι', country:'Ηνωμένα Αραβικά Εμιράτα', region:'Αραβικές Χώρες', lat:24.45, lon:54.38},
     {name:'Πέτρα', country:'Ιορδανία', region:'Μέση Ανατολή', lat:30.33, lon:35.44},
     {name:'Ιερουσαλήμ', country:'Ισραήλ', region:'Μέση Ανατολή', lat:31.78, lon:35.22},
@@ -1120,7 +1141,7 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
   });
   function renderList() {
     listEl.innerHTML = dests.map((d, i) => (filter === 'Όλα' || d.region === filter) ?
-      `<button class="dest-btn${d.price ? ' trip' : ''}${d === selected ? ' on' : ''}" data-i="${i}"><i></i>${d.name}${d.price ? `<small>από ${d.price.toLocaleString('el-GR')} €</small>` : ''}</button>` : '').join('');
+      `<button class="dest-btn${d.price ? ' trip' : ''}${d === selected ? ' on' : ''}" data-i="${i}"><i></i>${d.name}${d.price ? `<small>από ${d.price.toLocaleString('el-GR')} €</small>` : d.videos ? '<small>▶ βίντεο</small>' : ''}</button>` : '').join('');
   }
   listEl.addEventListener('click', e => { const b = e.target.closest('.dest-btn'); if (b) select(dests[+b.dataset.i]); });
   listEl.addEventListener('mouseover', e => { const b = e.target.closest('.dest-btn'); hovered = b ? dests[+b.dataset.i] : null; });
@@ -1144,8 +1165,44 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
     });
     card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
   }
+  // destination background videos
+  const sec = document.getElementById('explore'), vbox = document.getElementById('destVideo');
+  const vids = [...vbox.querySelectorAll('video')], dvDots = document.getElementById('dvDots');
+  let playlist = null, vIdx = 0, front = 0, vToken = 0;
+  function startClip(token) {
+    if (token !== vToken || !playlist) return;
+    const v = vids[front], o = vids[front ^ 1];
+    v._next = false; v.src = playlist[vIdx]; v.poster = playlist[vIdx].replace('.mp4', '.jpg');
+    dvDots.querySelectorAll('b').forEach((b, i) => b.classList.toggle('on', i === vIdx));
+    v.onplaying = () => { if (token !== vToken) return; v.classList.add('on'); o.classList.remove('on'); setTimeout(() => { if (!o.classList.contains('on')) o.pause(); }, 1300); };
+    v.ontimeupdate = () => {
+      if (token !== vToken || v._next || !v.duration || v.duration - v.currentTime > 1.1) return;
+      v._next = true; vIdx = (vIdx + 1) % playlist.length; front ^= 1; startClip(token);
+    };
+    if (reduce) { v.classList.add('on'); o.classList.remove('on'); return; }
+    v.play().catch(() => { v.classList.add('on'); o.classList.remove('on'); });
+  }
+  function setVideos(d) {
+    vToken++;
+    if (d && d.videos) {
+      playlist = d.videos; vIdx = 0;
+      document.getElementById('dvName').textContent = d.name + ' · ' + d.country;
+      dvDots.innerHTML = playlist.map(() => '<b></b>').join('');
+      vbox.classList.add('on'); sec.classList.add('has-video');
+      startClip(vToken);
+    } else if (playlist) {
+      playlist = null; vbox.classList.remove('on'); sec.classList.remove('has-video');
+      const t = vToken; setTimeout(() => { if (t === vToken) vids.forEach(v => { v.pause(); v.classList.remove('on'); }); }, 1300);
+    }
+  }
+  const vidIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!playlist || reduce) return;
+    const v = vids[front]; e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+  }));
+  vidIO.observe(sec);
+
   function select(d) {
-    selected = d; flyTo(d); renderList(); renderCard();
+    selected = d; flyTo(d); renderList(); renderCard(); setVideos(d);
     const gr = wrap.getBoundingClientRect();
     if (innerWidth < 900 && (gr.bottom < 80 || gr.top > innerHeight - 80)) wrap.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
     const b = listEl.querySelector('.dest-btn.on');
