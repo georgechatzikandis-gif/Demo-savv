@@ -134,9 +134,9 @@ section{position:relative}
 /* globe */
 .dest-video{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s var(--ease);pointer-events:none;background:#e9f5fd}
 .dest-video.on{opacity:1}
-.dest-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 8s linear}
-.dest-video video.on{opacity:1;transform:scale(1)}
-.dest-video::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.86) 36%,rgba(255,255,255,.2) 62%,rgba(255,255,255,.05) 100%),linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 82%,#fff 100%)}
+.dest-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.dest-video video.on{opacity:1}
+.dest-video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 88%,#fff 100%)}
 .dv-cap{background:rgba(255,255,255,.88);padding:9px 16px;border-radius:30px;box-shadow:0 6px 20px rgba(11,37,64,.12);position:absolute;right:var(--gutter);bottom:26px;z-index:3;display:flex;opacity:0;transition:opacity .8s;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2)}
 .dv-cap i{width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:rec 1.6s infinite}
 @keyframes rec{to{box-shadow:0 0 0 10px rgba(229,72,77,0)}}
@@ -144,8 +144,16 @@ section{position:relative}
 .dv-dots b{width:22px;height:2px;background:rgba(11,37,64,.2)}
 .dv-dots b.on{background:var(--gold)}
 .hero.has-video .dv-cap{opacity:1}
+.hero-text,.hero-pick{transition:background .8s,box-shadow .8s,padding .8s,border-radius .8s}
+.hero.has-video .hero-text{background:rgba(255,255,255,.94);border-radius:14px;padding:22px 26px 24px;box-shadow:0 18px 50px rgba(11,37,64,.18);justify-self:start}
+.hero.has-video .hero-pick{background:rgba(255,255,255,.94);border-radius:14px;padding:4px 16px 16px;box-shadow:0 18px 50px rgba(11,37,64,.18);margin-top:14px}
+.hero.has-video .hero-text .eyebrow{display:none}
+.hero.has-video .hero h1,.hero.has-video h1{font-size:clamp(32px,3.6vw,56px);margin:0 0 12px}
+.globe-wrap{transition:transform 1.3s var(--ease),opacity 1s}
+.hero.has-video .globe-wrap{transform:translate(34%,30%) scale(.46);opacity:.97}
+.hero.has-video .globe-hint{opacity:0}
 .hero.has-video .dest-card{background:rgba(255,255,255,.9)}
-@media (max-width:900px){.dest-video::after{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.85) 23%,rgba(255,255,255,.15) 29%,rgba(255,255,255,.15) 52%,rgba(255,255,255,.94) 58%,#fff 100%)}.dv-cap{display:none}}
+@media (max-width:900px){.dest-video::after{background:linear-gradient(180deg,rgba(255,255,255,0) 92%,#fff 100%)}.dv-cap{display:none}}
 .globe-wrap{grid-area:globe;align-self:center;z-index:2;position:relative;aspect-ratio:1;width:100%;max-width:min(720px,78svh);margin:0 auto;touch-action:pan-y;cursor:grab}
 .globe-wrap.dragging{cursor:grabbing}
 .globe-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -174,7 +182,7 @@ section{position:relative}
 .dest-card .go:hover{background:var(--cream)}
 .dest-card.swap{animation:cardIn .7s var(--ease)}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}}
-@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "globe" "pick";grid-template-rows:none;padding-top:96px}.globe-wrap{max-width:520px;margin-top:14px}.hero-pick{max-width:none}}
+@media (max-width:900px){.hero.has-video .globe-wrap{transform:translate(30%,-8%) scale(.5)}.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "globe" "pick";grid-template-rows:none;padding-top:96px}.globe-wrap{max-width:520px;margin-top:14px}.hero-pick{max-width:none}}
 @media (max-width:480px){.globe-hint{font-size:9px;letter-spacing:.12em;bottom:-2px}.dest-card{grid-template-columns:96px minmax(0,1fr);gap:14px}.dest-card .ph{width:96px;height:96px;font-size:34px}.dest-list{grid-template-columns:minmax(0,1fr)}}
 
 /* about */
@@ -868,8 +876,8 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
     {name:'Θεσσαλονίκη', country:'Ελλάδα', region:'Ελλάδα', lat:40.64, lon:22.94, img:'nutcracker.jpg', price:890, trip:'Καβάλα · Δράμα · Ονειρούπολη · Ξάνθη'},
     {name:'Αθήνα', country:'Ελλάδα', region:'Ελλάδα', lat:37.98, lon:23.73},
     {name:'Ντουμπάι', country:'Ηνωμένα Αραβικά Εμιράτα', region:'Αραβικές Χώρες', lat:25.20, lon:55.27, img:'dubai.jpg',
-      trip:'Έρημος, Burj Al Arab και η Μαρίνα τη νύχτα',
-      videos:['assets/video/dubai-1.mp4','assets/video/dubai-2.mp4','assets/video/dubai-3.mp4']},
+      trip:'Έρημος, αραβικός καφές και πυροτεχνήματα στο Burj Al Arab',
+      videos:['assets/video/dubai.mp4']},
     {name:'Άμπου Ντάμπι', country:'Ηνωμένα Αραβικά Εμιράτα', region:'Αραβικές Χώρες', lat:24.45, lon:54.38},
     {name:'Πέτρα', country:'Ιορδανία', region:'Μέση Ανατολή', lat:30.33, lon:35.44},
     {name:'Ιερουσαλήμ', country:'Ισραήλ', region:'Μέση Ανατολή', lat:31.78, lon:35.22},
@@ -1046,7 +1054,7 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
   // drag + pick
   let dragging = false, lx = 0, ly = 0, moved = 0;
   const pick = (e) => {
-    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const r = cv.getBoundingClientRect(), k = W / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
     let best = null, bd = 18 * 18;
     dests.forEach(d => { if (!d.p) return; const dd = (d.p[0] - x) ** 2 + (d.p[1] - y) ** 2; if (dd < bd) { bd = dd; best = d; } });
     return best;
@@ -1056,7 +1064,7 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
     if (!dragging) { hovered = pick(e); wrap.style.cursor = hovered ? 'pointer' : ''; return; }
     const dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy);
     if (moved > 4) wrap.classList.add('dragging');
-    rot.lon -= dx * 0.35 * (200 / R); rot.lat = Math.max(-60, Math.min(60, rot.lat + dy * 0.35 * (200 / R)));
+    const kk = W / cv.getBoundingClientRect().width; rot.lon -= dx * kk * 0.35 * (200 / R); rot.lat = Math.max(-60, Math.min(60, rot.lat + dy * kk * 0.35 * (200 / R)));
     lx = e.clientX; ly = e.clientY; idleUntil = performance.now() + 5000;
   });
   wrap.addEventListener('pointerup', e => {
