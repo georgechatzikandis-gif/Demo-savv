@@ -1408,10 +1408,20 @@ if (window.LANG === 'en') window.applyStatic();
   const sec = document.getElementById('hero'), vbox = document.getElementById('destVideo');
   const vids = [...vbox.querySelectorAll('video')], dvDots = document.getElementById('dvDots');
   let playlist = null, vIdx = 0, front = 0, vToken = 0;
+  // An embedded (data:) video is turned into a blob URL once, which iPad/iPhone Safari plays reliably.
+  const blobCache = {};
+  const vsrc = p => {
+    const a = A(p); if (!a.startsWith('data:')) return a;
+    if (blobCache[p]) return blobCache[p];
+    const bin = atob(a.slice(a.indexOf(',') + 1)), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return blobCache[p] = URL.createObjectURL(new Blob([u], {type: 'video/mp4'}));
+  };
+  vids.forEach(v => { v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('webkit-playsinline', ''); v.setAttribute('muted', ''); });
   function startClip(token) {
     if (token !== vToken || !playlist) return;
     const v = vids[front], o = vids[front ^ 1];
-    v._next = false; v.src = playlist[vIdx]; v.poster = A(playlist[vIdx].replace('.mp4', '.jpg'));
+    v._next = false; v.poster = A(playlist[vIdx].replace('.mp4', '.jpg')); v.src = vsrc(playlist[vIdx]); v.load();
     dvDots.querySelectorAll('b').forEach((b, i) => b.classList.toggle('on', i === vIdx));
     v.onplaying = () => { if (token !== vToken) return; v.classList.add('on'); o.classList.remove('on'); setTimeout(() => { if (!o.classList.contains('on')) o.pause(); }, 1300); };
     v.ontimeupdate = () => {
@@ -1419,7 +1429,11 @@ if (window.LANG === 'en') window.applyStatic();
       v._next = true; vIdx = (vIdx + 1) % playlist.length; front ^= 1; startClip(token);
     };
     if (reduce) { v.classList.add('on'); o.classList.remove('on'); return; }
-    v.play().catch(() => { v.classList.add('on'); o.classList.remove('on'); });
+    v.play().catch(() => {
+      // autoplay refused (e.g. Low Power Mode): show the poster, start on the next tap anywhere in the hero
+      v.classList.add('on'); o.classList.remove('on');
+      sec.addEventListener('pointerdown', () => { if (token === vToken) v.play().catch(() => {}); }, {once: true});
+    });
   }
   function setVideos(d) {
     vToken++;
