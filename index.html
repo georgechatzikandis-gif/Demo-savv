@@ -94,49 +94,23 @@ body::after{content:"";position:fixed;inset:-50%;z-index:900;pointer-events:none
 @media (max-width:980px){.nav-links,.nav-cta{display:none}.burger{display:block}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--gutter) clamp(60px,10vh,120px)}
-.slides{position:absolute;inset:0}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
-.slide.active{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);filter:saturate(1.05) contrast(1.05)}
-.slide.active img{animation:kenburns 9s linear forwards}
-.slide:nth-child(even).active img{animation-name:kenburns2}
-@keyframes kenburns{from{transform:scale(1.18) translate(2%,1%)}to{transform:scale(1.02) translate(-1%,-1%)}}
-@keyframes kenburns2{from{transform:scale(1.02) translate(-2%,0)}to{transform:scale(1.18) translate(1%,-2%)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
-  linear-gradient(180deg,rgba(11,18,36,.55) 0%,rgba(11,18,36,.1) 35%,rgba(11,18,36,.55) 70%,var(--ink) 100%),
-  radial-gradient(ellipse at 20% 80%,rgba(11,18,36,.7),transparent 60%)}
-.hero-content{position:relative;z-index:2;max-width:1100px}
+.hero{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"text globe" "pick globe";grid-template-rows:auto 1fr;column-gap:clamp(24px,4vw,70px);align-items:start;padding:clamp(104px,13vh,140px) var(--gutter) clamp(50px,7vh,80px);background:radial-gradient(ellipse 60% 70% at 75% 50%,#1a2756 0%,#0f1834 45%,var(--ink) 80%)}
+.hero-text{grid-area:text;position:relative;z-index:2}
+.hero-pick{grid-area:pick;position:relative;z-index:2;max-width:640px}
 .eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-2);font-weight:500}
 .eyebrow::before{content:"";width:46px;height:1px;background:var(--gold)}
-.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,8.4vw,128px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 26px;color:var(--cream)}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.6vw,90px);line-height:1.02;letter-spacing:-.02em;margin:20px 0 20px;color:var(--cream)}
 .hero h1 em{font-style:italic;color:var(--gold-2)}
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
 .split .w > span{display:inline-block;transform:translateY(110%);transition:transform 1.3s var(--ease)}
 .split.in .w > span{transform:none}
-.hero p.lead{max-width:560px;font-size:clamp(15px,1.3vw,18px);color:rgba(236,230,216,.82);font-weight:300}
-.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:36px}
+.hero p.lead{max-width:560px;font-size:clamp(15px,1.2vw,17px);color:rgba(236,230,216,.82);font-weight:300}
 .btn{display:inline-flex;align-items:center;gap:12px;padding:17px 32px;border-radius:60px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--ease),transform .3s}
 .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-3));color:var(--ink)}
 .btn-gold::before{content:"";position:absolute;inset:0;background:var(--cream);transform:translateX(-101%);transition:transform .6s var(--ease);z-index:-1}
 .btn-gold:hover::before{transform:none}
-.btn-ghost{border:1px solid rgba(246,241,231,.4);color:var(--cream);backdrop-filter:blur(6px)}
-.btn-ghost::before{content:"";position:absolute;inset:0;background:var(--cream);transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
-.btn-ghost:hover{color:var(--ink)}
-.btn-ghost:hover::before{transform:none}
 .btn svg{width:16px;height:16px;transition:transform .5s var(--ease)}
 .btn:hover svg{transform:translateX(5px)}
-.hero-side{position:absolute;right:var(--gutter);bottom:clamp(60px,10vh,120px);z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
-.slide-nav{display:flex;gap:10px}
-.slide-nav button{width:34px;height:2px;background:rgba(255,255,255,.25);position:relative;overflow:hidden;padding:0}
-.slide-nav button span{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
-.slide-nav button.active span{animation:fill 6s linear forwards}
-@keyframes fill{to{transform:scaleX(1)}}
-.slide-label{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold-2);min-height:28px;text-align:right}
-.scroll-hint{position:absolute;left:50%;bottom:26px;z-index:2;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
-.scroll-hint i{width:1px;height:48px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s var(--ease) infinite;transform-origin:top}
-@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:760px){.hero-side{display:none}.scroll-hint{display:none}}
 
 /* ---------- marquee ---------- */
 .marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;background:var(--ink)}
@@ -158,41 +132,37 @@ section{position:relative}
 .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
 
 /* globe */
-.globe-sec{padding:clamp(70px,9vw,130px) 0;background:radial-gradient(ellipse 70% 60% at 30% 50%,#16224a 0%,var(--ink) 70%);overflow:hidden}
-.globe-sec{position:relative;isolation:isolate}
 .dest-video{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s var(--ease);pointer-events:none;background:#05080f}
 .dest-video.on{opacity:1}
 .dest-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 8s linear}
 .dest-video video.on{opacity:1;transform:scale(1)}
-.dest-video::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,36,.35) 0%,rgba(11,18,36,.55) 50%,rgba(11,18,36,.88) 78%),linear-gradient(180deg,var(--ink) 0%,rgba(11,18,36,0) 18%,rgba(11,18,36,0) 82%,var(--ink) 100%)}
-.dv-cap{position:absolute;left:var(--gutter);bottom:28px;z-index:2;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2)}
+.dest-video::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,36,.94) 0%,rgba(11,18,36,.8) 34%,rgba(11,18,36,.25) 62%,rgba(11,18,36,.15) 100%),linear-gradient(180deg,rgba(11,18,36,.7) 0%,rgba(11,18,36,0) 22%,rgba(11,18,36,0) 80%,var(--ink) 100%)}
+.dv-cap{position:absolute;right:var(--gutter);bottom:26px;z-index:3;display:flex;opacity:0;transition:opacity .8s;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2)}
 .dv-cap i{width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:rec 1.6s infinite}
 @keyframes rec{to{box-shadow:0 0 0 10px rgba(229,72,77,0)}}
 .dv-dots{display:flex;gap:6px;margin-left:8px}
 .dv-dots b{width:22px;height:2px;background:rgba(255,255,255,.25)}
 .dv-dots b.on{background:var(--gold)}
-.globe-sec.has-video .dest-card{background:rgba(11,18,36,.72)}
-@media (max-width:900px){.dest-video::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(11,18,36,.25) 12%,rgba(11,18,36,.45) 40%,rgba(11,18,36,.9) 60%,var(--ink) 100%)}.dv-cap{top:16px;bottom:auto}}
-.globe-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
-.globe-wrap{position:relative;aspect-ratio:1;width:100%;max-width:680px;margin:0 auto;touch-action:pan-y;cursor:grab}
+.hero.has-video .dv-cap{opacity:1}
+.hero.has-video .dest-card{background:rgba(11,18,36,.78)}
+@media (max-width:900px){.dest-video::after{background:linear-gradient(180deg,rgba(11,18,36,.92) 0%,rgba(11,18,36,.75) 26%,rgba(11,18,36,.2) 40%,rgba(11,18,36,.2) 62%,rgba(11,18,36,.9) 74%,var(--ink) 100%)}.dv-cap{display:none}}
+.globe-wrap{grid-area:globe;align-self:center;z-index:2;position:relative;aspect-ratio:1;width:100%;max-width:min(720px,78svh);margin:0 auto;touch-action:pan-y;cursor:grab}
 .globe-wrap.dragging{cursor:grabbing}
 .globe-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
 .globe-hint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
-.globe-side .h2{margin-top:22px}
-.globe-side > p{color:rgba(236,230,216,.75);font-weight:300;margin-top:16px;max-width:520px}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:28px 0 18px;padding-bottom:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:26px 0 12px;padding-bottom:4px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;font-size:12px;letter-spacing:.06em;padding:8px 15px;border-radius:30px;border:1px solid var(--line);color:var(--text);transition:background .35s,color .35s,border-color .35s}
 .chip:hover{border-color:var(--gold)}
 .chip.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.dest-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:212px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--gold-3) transparent}
-.dest-btn{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:6px;border:1px solid transparent;font-size:14.5px;transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.dest-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:168px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--gold-3) transparent;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent);padding-bottom:18px}
+.dest-btn{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px;border-radius:6px;border:1px solid transparent;font-size:14.5px;transition:background .3s,border-color .3s,transform .4s var(--ease)}
 .dest-btn i{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 auto;box-shadow:0 0 0 3px rgba(201,164,92,.18)}
 .dest-btn.trip i{background:var(--gold-2);box-shadow:0 0 0 3px rgba(232,207,151,.3),0 0 10px var(--gold)}
 .dest-btn small{margin-left:auto;font-size:11px;color:var(--gold-2);white-space:nowrap}
 .dest-btn:hover{background:rgba(201,164,92,.08);transform:translateX(4px)}
 .dest-btn.on{background:rgba(201,164,92,.16);border-color:var(--gold)}
-.dest-card{margin-top:22px;display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:8px;background:rgba(11,18,36,.55);backdrop-filter:blur(8px);min-height:156px}
+.dest-card{margin-top:16px;display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:8px;background:rgba(11,18,36,.55);backdrop-filter:blur(8px);min-height:156px}
 .dest-card .ph{width:140px;height:124px;border-radius:5px;overflow:hidden;background:linear-gradient(135deg,var(--ink-3),#2a3566);display:grid;place-items:center;font-family:var(--serif);font-size:44px;color:var(--gold-2)}
 .dest-card .ph img{width:100%;height:100%;object-fit:cover}
 .dest-card small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
@@ -204,7 +174,7 @@ section{position:relative}
 .dest-card .go:hover{background:var(--cream)}
 .dest-card.swap{animation:cardIn .7s var(--ease)}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}}
-@media (max-width:900px){.globe-grid{grid-template-columns:minmax(0,1fr)}.globe-wrap{max-width:520px}}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "globe" "pick";grid-template-rows:none;padding-top:96px}.globe-wrap{max-width:520px;margin-top:14px}.hero-pick{max-width:none}}
 @media (max-width:480px){.globe-hint{font-size:9px;letter-spacing:.12em;bottom:-2px}.dest-card{grid-template-columns:96px minmax(0,1fr);gap:14px}.dest-card .ph{width:96px;height:96px;font-size:34px}.dest-list{grid-template-columns:minmax(0,1fr)}}
 
 /* about */
@@ -402,7 +372,6 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
 <header class="nav" id="nav">
   <a href="#top" class="brand" aria-label="Savviou Travel"><img src="assets/img/logo.png" alt="Savviou Travel"></a>
   <ul class="nav-links">
-    <li><a href="#explore">Υδρόγειος</a></li>
     <li><a href="#about">Το Γραφείο</a></li>
     <li><a href="#tours">Ταξίδια</a></li>
     <li><a href="#destinations">Προορισμοί</a></li>
@@ -413,7 +382,6 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
   <button class="burger" id="burger" aria-label="Μενού"><span></span><span></span><span></span></button>
 </header>
 <nav class="mobile-menu" id="mobileMenu">
-  <a href="#explore">Υδρόγειος</a>
   <a href="#about">Το Γραφείο</a>
   <a href="#tours">Ταξίδια</a>
   <a href="#destinations">Προορισμοί</a>
@@ -423,30 +391,27 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
 </nav>
 
 <main id="top">
-  <!-- HERO -->
+  <!-- HERO / GLOBE -->
   <section class="hero" id="hero">
-    <div class="slides" id="slides">
-      <div class="slide active" data-label="Μπαλί, Ινδονησία"><img src="assets/img/bali.jpg" alt="Ναός στη λίμνη, Μπαλί"></div>
-      <div class="slide" data-label="Βιέννη, Αυστρία"><img src="assets/img/vienna.jpg" alt="Χριστουγεννιάτικη αγορά Βιέννης"></div>
-      <div class="slide" data-label="Πράγα, Τσεχία"><img src="assets/img/prague.jpg" alt="Πράγα τη νύχτα"></div>
-      <div class="slide" data-label="Μπρατισλάβα, Σλοβακία"><img src="assets/img/bratislava.jpg" alt="Μπρατισλάβα στο σούρουπο"></div>
-      <div class="slide" data-label="Ντα Νανγκ, Βιετνάμ"><img src="assets/img/vietnam.jpg" alt="Golden Bridge, Βιετνάμ"></div>
+    <div class="dest-video" id="destVideo" aria-hidden="true">
+      <video muted playsinline preload="none"></video>
+      <video muted playsinline preload="none"></video>
     </div>
-    <div class="hero-content">
+    <div class="hero-text">
       <span class="eyebrow reveal">Ρόδος · 30 χρόνια εμπειρίας</span>
       <h1 class="split" data-split>Ο κόσμος, <em>με την</em> υπογραφή μας.</h1>
-      <p class="lead reveal d2">Τριάντα χρόνια εμπειρίας, 300 προορισμοί και πάνω από 1.250 εκδρομές. Σχεδιάζουμε ταξίδια που θυμάστε για μια ζωή.</p>
-      <div class="hero-actions reveal d3">
-        <a href="#tours" class="btn btn-gold magnetic">Δείτε τα ταξίδια
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-        <a href="#contact" class="btn btn-ghost magnetic">Επικοινωνήστε</a>
-      </div>
+      <p class="lead reveal d2">Διαλέξτε προορισμό και η υδρόγειος θα σας ταξιδέψει εκεί, με αφετηρία τη Ρόδο. 300 προορισμοί και πάνω από 1.250 εκδρομές.</p>
     </div>
-    <div class="hero-side">
-      <div class="slide-label" id="slideLabel">Μπαλί, Ινδονησία</div>
-      <div class="slide-nav" id="slideNav"></div>
+    <div class="globe-wrap reveal d1" id="globeWrap">
+      <canvas id="globe" aria-label="Υδρόγειος με τους προορισμούς της Savviou Travel"></canvas>
+      <div class="globe-hint">Σύρετε για περιστροφή · πατήστε έναν προορισμό</div>
     </div>
-    <div class="scroll-hint"><i></i>Scroll</div>
+    <div class="hero-pick">
+      <div class="chips reveal d3" id="chips"></div>
+      <div class="dest-list reveal d3" id="destList"></div>
+      <div class="dest-card reveal d4" id="destCard"></div>
+    </div>
+    <div class="dv-cap" id="dvCap"><i></i><span id="dvName"></span><div class="dv-dots" id="dvDots"></div></div>
   </section>
 
   <!-- MARQUEE -->
@@ -455,29 +420,6 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
       <span>Ευρώπη</span><span>Ασία</span><span>Αραβικές Χώρες</span><span>Ελλάδα</span><span>Αμερική</span><span>Αφρική</span><span>Ωκεανία</span><span>Μέση Ανατολή</span>
     </div>
   </div>
-
-  <!-- GLOBE -->
-  <section class="globe-sec" id="explore">
-    <div class="dest-video" id="destVideo" aria-hidden="true">
-      <video muted playsinline preload="none"></video>
-      <video muted playsinline preload="none"></video>
-      <div class="dv-cap"><i></i><span id="dvName"></span><div class="dv-dots" id="dvDots"></div></div>
-    </div>
-    <div class="wrap globe-grid">
-      <div class="globe-wrap reveal" id="globeWrap">
-        <canvas id="globe" aria-label="Υδρόγειος με τους προορισμούς της Savviou Travel"></canvas>
-        <div class="globe-hint">Σύρετε για περιστροφή · πατήστε έναν προορισμό</div>
-      </div>
-      <div class="globe-side">
-        <span class="eyebrow reveal">Εξερευνήστε τον κόσμο</span>
-        <h2 class="h2 split" data-split>Διαλέξτε τον <em>προορισμό</em> σας</h2>
-        <p class="reveal d1">Επιλέξτε έναν προορισμό και η υδρόγειος θα σας ταξιδέψει εκεί, με αφετηρία τη Ρόδο.</p>
-        <div class="chips reveal d2" id="chips"></div>
-        <div class="dest-list reveal d2" id="destList"></div>
-        <div class="dest-card reveal d3" id="destCard"></div>
-      </div>
-    </div>
-  </section>
 
   <!-- ABOUT -->
   <section class="sec" id="about">
@@ -789,24 +731,6 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
   requestAnimationFrame(tick);
   setTimeout(() => { loaded = imgs.length; }, 4000); // safety
 
-  /* ---------- HERO SLIDESHOW ---------- */
-  const slides = $$('.slide'), nav = $('#slideNav'), label = $('#slideLabel');
-  let cur = 0, timer;
-  nav.innerHTML = slides.map((_, i) => `<button aria-label="Εικόνα ${i + 1}"><span></span></button>`).join('');
-  const dots = $$('button', nav);
-  const go = i => {
-    slides[cur].classList.remove('active'); dots[cur].classList.remove('active');
-    cur = (i + slides.length) % slides.length;
-    slides[cur].classList.add('active');
-    void dots[cur].offsetWidth; dots[cur].classList.add('active');
-    label.style.opacity = 0;
-    setTimeout(() => { label.textContent = slides[cur].dataset.label; label.style.opacity = 1; }, 300);
-    clearTimeout(timer); timer = setTimeout(() => go(cur + 1), 6000);
-  };
-  label.style.transition = 'opacity .4s';
-  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-  dots[0].classList.add('active'); timer = setTimeout(() => go(1), 6000);
-
   /* ---------- REVEAL ON SCROLL ---------- */
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
@@ -911,13 +835,6 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
     addEventListener('mousemove', e => { tx = e.clientX + 170; ty = e.clientY; });
     (function pl() { px += (tx - px) * .12; py += (ty - py) * .12; pv.style.left = px + 'px'; pv.style.top = py + 'px'; requestAnimationFrame(pl); })();
 
-    // hero mouse parallax
-    const hc = $('.hero-content');
-    $('#hero').addEventListener('mousemove', e => {
-      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      hc.style.transform = `translate(${x * -14}px,${y * -10}px)`;
-      $('.slide.active img').style.translate = `${x * 18}px ${y * 12}px`;
-    });
   }
 
   /* ---------- FORM ---------- */
@@ -1166,7 +1083,7 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
     card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
   }
   // destination background videos
-  const sec = document.getElementById('explore'), vbox = document.getElementById('destVideo');
+  const sec = document.getElementById('hero'), vbox = document.getElementById('destVideo');
   const vids = [...vbox.querySelectorAll('video')], dvDots = document.getElementById('dvDots');
   let playlist = null, vIdx = 0, front = 0, vToken = 0;
   function startClip(token) {
