@@ -453,7 +453,17 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
 .foot-row img{height:40px;width:auto}
 .to-top{position:fixed;right:30px;bottom:96px;width:46px!important;height:46px!important;z-index:700;width:54px;height:54px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;opacity:0;transform:translateY(20px) scale(.8);transition:opacity .4s,transform .5s var(--ease);box-shadow:0 10px 30px rgba(26,157,240,.35)}
 .to-top.show{opacity:1;transform:none}
-.call-fab{position:fixed;right:24px;bottom:max(24px,env(safe-area-inset-bottom,0px));z-index:710;display:flex;align-items:center;gap:12px;height:58px;padding:0 24px 0 8px;border-radius:40px;background:linear-gradient(135deg,#3ab4ff,#1a9df0 55%,#0b6fb8);color:#fff;font-weight:600;font-size:16px;letter-spacing:.04em;box-shadow:0 14px 34px rgba(26,157,240,.45);transform:translateY(120px);opacity:0;transition:transform .9s var(--ease),opacity .6s,box-shadow .4s}
+.fabs{position:fixed;right:24px;bottom:max(24px,env(safe-area-inset-bottom,0px));z-index:710;display:flex;align-items:center;gap:12px}
+.wa-fab{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;color:#fff;background:linear-gradient(135deg,#4be27d,#25d366 55%,#128c4a);box-shadow:0 14px 34px rgba(37,211,102,.45);transform:translateY(120px);opacity:0;transition:transform .9s var(--ease) .12s,opacity .6s .12s,box-shadow .4s}
+.wa-fab.on{transform:none;opacity:1}
+.wa-fab.on:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 18px 44px rgba(37,211,102,.6)}
+.wa-fab svg{width:30px;height:30px;position:relative;z-index:1}
+.wa-fab::before,.wa-fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.7);animation:ring 2.4s ease-out infinite .6s}
+.wa-fab::after{animation-delay:1.8s}
+.wa-fab .tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(8px,-50%);opacity:0;pointer-events:none;white-space:nowrap;background:var(--glass);color:var(--cream);font-size:12px;font-weight:600;letter-spacing:.06em;padding:7px 12px;border-radius:20px;box-shadow:0 8px 24px rgba(11,37,64,.15);transition:opacity .35s,transform .35s var(--ease)}
+.wa-fab:hover .tip{opacity:1;transform:translate(0,-50%)}
+.wa-fab .badge-dot{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:#ff3b30;border:2px solid #fff;z-index:2;animation:pulseO 1.8s infinite}
+.call-fab{position:relative;display:flex;align-items:center;gap:12px;height:58px;padding:0 24px 0 8px;border-radius:40px;background:linear-gradient(135deg,#3ab4ff,#1a9df0 55%,#0b6fb8);color:#fff;font-weight:600;font-size:16px;letter-spacing:.04em;box-shadow:0 14px 34px rgba(26,157,240,.45);transform:translateY(120px);opacity:0;transition:transform .9s var(--ease),opacity .6s,box-shadow .4s}
 .call-fab.on{transform:none;opacity:1}
 .call-fab.on:hover{box-shadow:0 18px 44px rgba(26,157,240,.6);transform:translateY(-3px)}
 .call-fab .ic{position:relative;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:0 0 auto}
@@ -464,7 +474,7 @@ footer{border-top:1px solid var(--line);padding:80px 0 30px;overflow:hidden}
 @keyframes wiggle{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-16deg)}78%{transform:rotate(14deg)}82%{transform:rotate(-12deg)}86%{transform:rotate(8deg)}90%{transform:rotate(0)}}
 .call-fab small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.85;font-weight:500;line-height:1.2}
 .call-fab span{line-height:1.25;white-space:nowrap}
-@media (max-width:520px){.call-fab{right:16px;height:52px;font-size:15px;padding-right:18px}.call-fab .ic{width:38px;height:38px}.to-top{right:20px;bottom:84px}}
+@media (max-width:520px){.fabs{right:16px;gap:10px}.wa-fab{width:52px;height:52px}.wa-fab svg{width:27px;height:27px}.call-fab{height:52px;font-size:15px;padding-right:18px}.call-fab .ic{width:38px;height:38px}.to-top{right:20px;bottom:84px}}
 
 /* ghost SAVVIOU watermark in the gaps between sections */
 .ghost-word{position:absolute;left:0;right:0;top:clamp(-30px,-1vw,-6px);z-index:0;pointer-events:none;user-select:none;overflow:hidden;text-align:center;line-height:1}
@@ -736,10 +746,16 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
   </div>
 </footer>
 
+<div class="fabs">
+<a href="https://wa.me/302241023728" class="wa-fab" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <span class="tip" data-i18n="wa.tip">Μιλήστε μας στο WhatsApp</span><span class="badge-dot"></span>
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.33.67 4.5 1.84 6.35L4 29l7.9-1.8a12.1 12.1 0 0 0 4.14.73C22.68 27.93 28 22.57 28 15.96 28 9.36 22.68 3 16.04 3zm0 22.75c-1.3 0-2.58-.24-3.78-.7l-.27-.1-4.69 1.07 1.1-4.44-.18-.29a9.6 9.6 0 0 1-1.6-5.32c0-5.4 4.42-9.78 9.42-9.78 5.33 0 9.78 4.78 9.78 9.77 0 5.4-4.39 9.79-9.8 9.79zm5.4-7.32c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.15-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.46-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.18 5.06 4.46.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.75-.71 2-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.57-.35z"/></svg>
+</a>
 <a href="tel:+302241023728" class="call-fab" id="callFab" aria-label="Καλέστε μας στο 22410 23728">
   <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
   <span><small data-i18n="call">Καλέστε μας</small>22410 23728</span>
 </a>
+</div>
 <a href="#top" class="to-top" id="toTop" aria-label="Επιστροφή στην κορυφή">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </a>
@@ -780,7 +796,7 @@ window.I18N_EN = {
 "form.h3":"Trip request","form.name":"Full name","form.phone":"Phone","form.dest":"Destination","form.people":"Travellers","form.msg":"Message",
 "form.send":"Send <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg>",
 "foot.addr":"Apostolou Pavlou 8, Rhodes 85100 · 22410-23728 · savviou@otenet.gr",
-"call":"Call us"
+"call":"Call us","wa.tip":"Chat with us on WhatsApp"
 };
 window.I18N_EL = new Map();
 document.querySelectorAll('[data-i18n]').forEach(e => window.I18N_EL.set(e, e.innerHTML));
@@ -975,7 +991,7 @@ if (window.LANG === 'en') window.applyStatic();
     document.body.classList.remove('loading');
     setTimeout(() => { $$('.hero .reveal, .hero [data-split]').forEach(e => e.classList.add('in')); }, 450);
     setTimeout(() => $('#preloader').remove(), 1400);
-    setTimeout(() => $('#callFab').classList.add('on'), 1600);
+    setTimeout(() => { $('#callFab').classList.add('on'); $('#waFab').classList.add('on'); }, 1600);
   }
   requestAnimationFrame(tick);
   setTimeout(() => { loaded = imgs.length; }, 4000); // safety
@@ -998,6 +1014,11 @@ if (window.LANG === 'en') window.applyStatic();
     };
     requestAnimationFrame(step);
   }
+
+  /* ---------- WHATSAPP ---------- */
+  $('#waFab').addEventListener('click', () => {
+    $('#waFab').href = 'https://wa.me/302241023728?text=' + encodeURIComponent(L('Γεια σας! Θα ήθελα πληροφορίες για ένα ταξίδι.', 'Hello! I would like some information about a trip.'));
+  });
 
   /* ---------- GHOST WORDS ---------- */
   const ghosts = ['#about', '#tours', '#destinations', '#why', '#reviews', '#hours', '#contact'].map((id, i) => {
