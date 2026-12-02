@@ -58,15 +58,40 @@ body::after{content:"";position:fixed;inset:-50%;z-index:900;pointer-events:none
   animation:grain 8s steps(10) infinite}
 @keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-10%)}30%{transform:translate(3%,-15%)}50%{transform:translate(12%,9%)}70%{transform:translate(9%,4%)}90%{transform:translate(-1%,7%)}}
 
-/* ---------- preloader ---------- */
-.preloader{position:fixed;inset:0;z-index:1000;background:var(--ink);display:grid;place-items:center;transition:clip-path 1.2s var(--ease)}
-.preloader.done{clip-path:inset(0 0 100% 0)}
-.pre-inner{display:flex;flex-direction:column;align-items:center;gap:28px}
-.pre-logo{width:min(320px,70vw);opacity:0;transform:translateY(20px);animation:preIn 1.2s var(--ease) .2s forwards}
+/* ---------- intro ---------- */
+.preloader{position:fixed;inset:0;z-index:1000}
+.preloader.gone{visibility:hidden}
+.pl-panels i{position:absolute;top:0;bottom:0;width:33.4%;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.pl-panels i:nth-child(1){left:0;background:#f2661b;transition-delay:.18s}
+.pl-panels i:nth-child(2){left:33.3%;background:#1a9df0;transition-delay:.28s}
+.pl-panels i:nth-child(3){left:66.6%;background:#1aa34a;transition-delay:.38s}
+.pl-main{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 52%,var(--hero-a) 0%,var(--hero-b) 40%,var(--ink) 78%);transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.preloader.done .pl-main{transform:translateY(-100%)}
+.preloader.done .pl-panels i{transform:translateY(-100%)}
+.pl-route{position:absolute;inset:0;width:100%;height:100%}
+.pl-route path{fill:none;stroke-linecap:round}
+.pl-route .bg{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 9}
+.pl-route .fg{stroke:var(--gold);stroke-width:2.2;filter:drop-shadow(0 0 6px rgba(26,157,240,.5))}
+.pl-plane{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;color:var(--gold);filter:drop-shadow(0 4px 10px rgba(26,157,240,.45));will-change:transform}
+.pl-plane svg{width:100%;height:100%}
+.pl-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;pointer-events:none}
+.pl-logo{position:relative;width:min(380px,74vw)}
+.pl-logo img{width:100%;clip-path:inset(0 calc((1 - var(--p,0)) * 100%) 0 0);transform:scale(calc(.94 + var(--p,0) * .06));transition:clip-path .15s linear}
+.pl-logo::after{content:"";position:absolute;top:-8%;bottom:-8%;width:2px;left:calc(var(--p,0) * 100%);background:linear-gradient(180deg,transparent,var(--gold),transparent);box-shadow:0 0 18px 4px rgba(26,157,240,.45);opacity:calc(1 - var(--p,0) * var(--p,0))}
+.pl-dest{position:relative;height:1.5em;overflow:hidden;font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,28px);color:var(--gold-2);min-width:12ch;text-align:center}
+.pl-dest span{position:absolute;left:0;right:0;animation:plWordIn .45s var(--ease) both}
+.pl-dest span.out{animation:plWordOut .45s var(--ease) both}
+@keyframes plWordIn{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+@keyframes plWordOut{to{transform:translateY(-110%);opacity:0}}
+.pl-count{position:absolute;right:var(--gutter);bottom:clamp(20px,4vh,44px);font-family:var(--serif);font-weight:300;font-size:clamp(64px,11vw,170px);line-height:.9;color:var(--cream);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pl-count sup{font-size:.28em;color:var(--gold);vertical-align:top;margin-left:6px}
+.pl-tag{position:absolute;left:var(--gutter);bottom:clamp(28px,5vh,56px);display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-2);font-weight:500}
+.pl-tag::before{content:"";width:46px;height:1px;background:var(--gold)}
+.pl-skip{position:absolute;top:22px;right:var(--gutter);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);padding:8px 14px;border:1px solid var(--line);border-radius:30px;opacity:0;animation:preIn .6s 1s forwards;pointer-events:auto}
+.pl-skip:hover{color:var(--gold-2);border-color:var(--gold)}
 @keyframes preIn{to{opacity:1;transform:none}}
-.pre-bar{width:min(240px,60vw);height:1px;background:rgba(11,37,64,.1);overflow:hidden}
-.pre-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-3),var(--gold-2));transition:width .3s}
-.pre-count{font-family:var(--serif);font-size:14px;letter-spacing:.3em;color:var(--gold)}
+@media (max-width:600px){.pl-tag{display:none}.pl-count{font-size:84px}}
+@media (prefers-reduced-motion:reduce){.pl-plane,.pl-route .fg{display:none}}
 
 /* ---------- cursor ---------- */
 .cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:999;border-radius:50%;transform:translate(-50%,-50%)}
@@ -494,13 +519,22 @@ html[data-mode="night"] .ghost-word span{opacity:.16}
 <body class="loading">
 
 <div class="preloader" id="preloader" aria-hidden="true">
-  <div class="pre-inner">
-    <img class="pre-logo logo-img" src="assets/img/logo-dark.png" alt="">
-    <div class="pre-bar"><span id="preBar"></span></div>
-    <div class="pre-count" id="preCount">0%</div>
+  <div class="pl-panels"><i></i><i></i><i></i></div>
+  <div class="pl-main">
+    <svg class="pl-route" viewBox="0 0 1200 600" preserveAspectRatio="none">
+      <path class="bg" d="M-60,520 C200,520 260,150 520,170 S860,520 1080,300 S1200,90 1280,60"/>
+      <path class="fg" id="plPath" d="M-60,520 C200,520 260,150 520,170 S860,520 1080,300 S1200,90 1280,60"/>
+    </svg>
+    <div class="pl-plane" id="plPlane"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/></svg></div>
+    <div class="pl-center">
+      <div class="pl-logo" id="plLogo"><img class="logo-img" src="assets/img/logo-dark.png" alt=""></div>
+      <div class="pl-dest" id="plDest"></div>
+    </div>
+    <div class="pl-tag" data-i18n="pl.tag">Ρόδος · 30 χρόνια εμπειρίας</div>
+    <div class="pl-count"><b id="plNum">0</b><sup>%</sup></div>
+    <button class="pl-skip" id="plSkip" type="button" data-i18n="pl.skip">Παράλειψη</button>
   </div>
 </div>
-
 <div class="cursor" id="cursor"></div><div class="cursor-dot" id="cursorDot"></div>
 <div class="progress" id="progress"></div>
 
@@ -796,7 +830,7 @@ window.I18N_EN = {
 "form.h3":"Trip request","form.name":"Full name","form.phone":"Phone","form.dest":"Destination","form.people":"Travellers","form.msg":"Message",
 "form.send":"Send <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg>",
 "foot.addr":"Apostolou Pavlou 8, Rhodes 85100 · 22410-23728 · savviou@otenet.gr",
-"call":"Call us","wa.tip":"Chat with us on WhatsApp"
+"call":"Call us","pl.tag":"Rhodes · 30 years of experience","pl.skip":"Skip","wa.tip":"Chat with us on WhatsApp"
 };
 window.I18N_EL = new Map();
 document.querySelectorAll('[data-i18n]').forEach(e => window.I18N_EL.set(e, e.innerHTML));
@@ -968,33 +1002,56 @@ if (window.LANG === 'en') window.applyStatic();
   };
   $$('[data-split]').forEach(window.splitWords);
 
-  /* ---------- PRELOADER ---------- */
+  /* ---------- INTRO ---------- */
   const imgs = $$('img');
-  let loaded = 0, shown = 0;
-  const bar = $('#preBar'), cnt = $('#preCount');
-  const tick = () => {
-    const target = Math.round((loaded / imgs.length) * 100);
-    if (shown < target) shown += Math.max(1, Math.ceil((target - shown) / 6));
-    bar.style.width = shown + '%'; cnt.textContent = shown + '%';
-    if (shown >= 100) return setTimeout(finish, 350);
-    requestAnimationFrame(tick);
-  };
+  let loaded = 0;
   imgs.forEach(im => {
     if (im.complete) loaded++;
     else { im.addEventListener('load', () => loaded++, {once:true}); im.addEventListener('error', () => loaded++, {once:true}); }
   });
-  let finished = false;
+  setTimeout(() => { loaded = imgs.length; }, 4500); // safety
+  let plSeen = false; try { plSeen = sessionStorage.getItem('savviou-intro') === '1'; sessionStorage.setItem('savviou-intro', '1'); } catch (e) {}
+  const plMinDur = reduce ? 500 : plSeen ? 1400 : 3000;
+  const plPath = $('#plPath'), plLen = plPath.getTotalLength(), plPlaneEl = $('#plPlane'), logoBox = $('#plLogo'), plNumEl = $('#plNum'), destBox = $('#plDest');
+  plPath.style.strokeDasharray = plLen; plPath.style.strokeDashoffset = plLen;
+  const plWords = L(['Ρόδος','Βιέννη','Πράγα','Ντουμπάι','Μπαλί','Βιετνάμ','Παρίσι','Νέα Υόρκη','Τόκιο','Σίδνεϊ'], ['Rhodes','Vienna','Prague','Dubai','Bali','Vietnam','Paris','New York','Tokyo','Sydney']);
+  let wi = -1, plLastWord = 0;
+  const plShowWord = w => {
+    const old = destBox.querySelector('span:not(.out)');
+    if (old) { old.classList.add('out'); setTimeout(() => old.parentNode && old.parentNode.removeChild(old), 450); }
+    const sp = document.createElement('span'); sp.textContent = w; destBox.appendChild(sp);
+  };
+  const t0 = performance.now(); let plFinished = false, plEndAt = 0;
+  const plEase = t => 1 - Math.pow(1 - t, 3);
+  const plTick = now => {
+    if (plFinished) return;
+    const loadP = loaded / imgs.length, timeP = Math.min(1, (now - t0) / plMinDur);
+    const p = plEase(Math.min(loadP, timeP));
+    plPath.style.strokeDashoffset = plLen * (1 - p);
+    const pt = plPath.getPointAtLength(plLen * p), pt2 = plPath.getPointAtLength(Math.max(0, plLen * p - 2));
+    const W = innerWidth / 1200, H = innerHeight / 600;
+    const ang = Math.atan2((pt.y - pt2.y) * H, (pt.x - pt2.x) * W) * 180 / Math.PI;
+    plPlaneEl.style.transform = `translate(${pt.x * W}px,${pt.y * H}px) rotate(${ang}deg)`;
+    logoBox.style.setProperty('--p', p.toFixed(3));
+    plNumEl.textContent = Math.round(p * 100);
+    if (p < 1 && now - plLastWord > 260) { plLastWord = now; wi = (wi + 1) % plWords.length; plShowWord(plWords[wi]); }
+    if (p >= 1) {
+      if (!plEndAt) { plEndAt = now; plShowWord(L('Καλώς ήρθατε', 'Welcome')); }
+      if (now - plEndAt > (reduce ? 100 : 650)) return finish();
+    }
+    requestAnimationFrame(plTick);
+  };
   function finish() {
-    if (finished) return; finished = true;
-    bar.style.width = '100%'; cnt.textContent = '100%';
+    if (plFinished) return; plFinished = true;
+    plNumEl.textContent = 100; logoBox.style.setProperty('--p', 1);
     $('#preloader').classList.add('done');
     document.body.classList.remove('loading');
-    setTimeout(() => { $$('.hero .reveal, .hero [data-split]').forEach(e => e.classList.add('in')); }, 450);
-    setTimeout(() => $('#preloader').remove(), 1400);
-    setTimeout(() => { $('#callFab').classList.add('on'); $('#waFab').classList.add('on'); }, 1600);
+    setTimeout(() => { $$('.hero .reveal, .hero [data-split]').forEach(e => e.classList.add('in')); }, 650);
+    setTimeout(() => $('#preloader').classList.add('gone'), 1500);
+    setTimeout(() => { $('#callFab').classList.add('on'); $('#waFab').classList.add('on'); }, 1700);
   }
-  requestAnimationFrame(tick);
-  setTimeout(() => { loaded = imgs.length; }, 4000); // safety
+  $('#plSkip').addEventListener('click', finish);
+  requestAnimationFrame(plTick);
 
   /* ---------- REVEAL ON SCROLL ---------- */
   const io = new IntersectionObserver(entries => entries.forEach(e => {
